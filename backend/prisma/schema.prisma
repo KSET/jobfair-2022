@@ -557,7 +557,11 @@ model CompanyApplication {
   /// @TypeGraphQL.omit(output: true, input: true)
   panelId Int?
 
+  /// @TypeGraphQL.omit(input: true)
+  boothNumber String?
+
   @@unique([forCompanyId, forSeasonId])
+  @@unique([forSeasonId, boothNumber])
 }
 
 model CompanyApplicationContactPerson {

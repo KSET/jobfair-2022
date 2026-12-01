@@ -3,6 +3,20 @@
 # !!!   DO NOT MODIFY THIS FILE BY YOURSELF   !!!
 # -----------------------------------------------
 
+type AdminFloorPlan {
+  applications: [AdminFloorPlanApplication!]!
+  plan: FloorPlan
+}
+
+type AdminFloorPlanApplication {
+  accepted: Boolean!
+  boothApproved: Boolean!
+  boothNumber: String
+  brandName: String!
+  companyUid: String!
+  logoUrl: String
+}
+
 type ApplicationCocktail {
   createdAt: DateTimeISO!
   name: String!
@@ -603,6 +617,7 @@ type CompanyApplication {
   _count: CompanyApplicationCount
   approval: CompanyApplicationApproval
   booth: String
+  boothNumber: String
   cocktail: ApplicationCocktail
   contactPerson: CompanyApplicationContactPerson
   createdAt: DateTimeISO!
@@ -738,6 +753,11 @@ input CompanyApplicationForCompanyIdForSeasonIdCompoundUniqueInput {
   forSeasonId: Int!
 }
 
+input CompanyApplicationForSeasonIdBoothNumberCompoundUniqueInput {
+  boothNumber: String!
+  forSeasonId: Int!
+}
+
 input CompanyApplicationListRelationFilter {
   every: CompanyApplicationWhereInput
   none: CompanyApplicationWhereInput
@@ -768,6 +788,7 @@ input CompanyApplicationOrderByWithRelationInput {
 
 enum CompanyApplicationScalarFieldEnum {
   booth
+  boothNumber
   contactPersonId
   createdAt
   feedbackFormId
@@ -812,6 +833,7 @@ input CompanyApplicationWhereUniqueInput {
   forCompany: CompanyRelationFilter
   forCompanyId_forSeasonId: CompanyApplicationForCompanyIdForSeasonIdCompoundUniqueInput
   forSeason: SeasonRelationFilter
+  forSeasonId_boothNumber: CompanyApplicationForSeasonIdBoothNumberCompoundUniqueInput
   fusion: ApplicationFusionNullableRelationFilter
   internships: ApplicationInternshipListRelationFilter
   panel: CompanyPanelNullableRelationFilter
@@ -1284,6 +1306,36 @@ input FloatFilter {
   notIn: [Float!]
 }
 
+type FloorPlan {
+  booths: [FloorPlanBooth!]!
+  viewBox: [Float!]!
+}
+
+type FloorPlanBooth {
+  company: FloorPlanCompany
+  number: String!
+  shapes: [FloorPlanShape!]!
+}
+
+type FloorPlanCompany {
+  brandName: String!
+  logoUrl: String
+  uid: String!
+}
+
+type FloorPlanShape {
+  attrs: FloorPlanShapeAttrs!
+  tag: String!
+}
+
+type FloorPlanShapeAttrs {
+  height: Float
+  points: [[Float!]!]
+  width: Float
+  x: Float
+  y: Float
+}
+
 input FusionsCreateInput {
   category: String!
   descriptionEn: String!
@@ -1430,6 +1482,13 @@ input ImageWhereInput {
   uploader: UserRelationFilter
 }
 
+type ImportBoothNumbersResponse {
+  applications: [AdminFloorPlanApplication!]
+  errors: [String!]!
+  updated: Int!
+  warnings: [String!]!
+}
+
 type Industry {
   _count: IndustryCount
   name: String!
@@ -1574,6 +1633,7 @@ type Mutation {
   editGalleryImage(info: GalleryImageCreateInput!, uid: String!): CreateGalleryImageResponse
   editNews(info: NewsCreateInput!, uid: String!): NewsCreateResponse
   gateGuardianScan(eventType: String!, eventUid: String!, userUid: String!): GateGuardianScanResponse
+  importBoothNumbers(file: Upload!, season: String!): ImportBoothNumbersResponse!
   linkUnmatchedInternship(input: LinkUnmatchedInternshipInput!): ApplicationInternship!
   login(identifier: String!, password: String!): AuthResponse!
   logout: Boolean!
@@ -1592,6 +1652,7 @@ type Mutation {
   scanUserQr(userUid: String!): CompanyScanUserQrResponse
   scanUserQrRefine(refineData: CompanyScanUserQrRefineData!, userUid: String!): CompanyScanUserQrResponse
   setCompanyAccountManagers(company: String!, season: String!, users: [String!]!): [CompanyAccountManager!]
+  setCompanyApplicationBoothNumber(boothNumber: String, company: String!, season: String!): SetCompanyApplicationBoothNumberResponse!
   swapGalleryImageOrder(orderA: Int!, orderB: Int!): Boolean!
   swapPartnerOrder(orderA: Int!, orderB: Int!, season: String!): Boolean!
   swapSponsorOrder(orderA: Int!, orderB: Int!, season: String!): Boolean!
@@ -1974,6 +2035,7 @@ input PressReleaseWithFilesCreateInput {
 
 type Query {
   accountManagerUsers: [User!]!
+  adminFloorPlan(season: String!): AdminFloorPlan
   allGalleryImages: [GalleryImage!]!
   allNews(filter: NewsFilter): [News!]!
   allTranslationsFor(language: String!): [Translation!]!
@@ -1997,6 +2059,7 @@ type Query {
   currentSeason: Season
   eventLog(orderBy: [EventLogOrderByWithRelationInput!], page: Int!, perPage: Int!, where: String): EventLogPaginationResult!
   findFirstTranslation(cursor: TranslationWhereUniqueInput, distinct: [TranslationScalarFieldEnum!], orderBy: [TranslationOrderByWithRelationInput!], skip: Int, take: Int, where: TranslationWhereInput): Translation
+  floorPlan: FloorPlan
   galleryImageItemByUid(uid: String!): GalleryImage
   galleryImages(filter: GalleryImageFilter): [GalleryImage!]!
   gateGuardianScanList(season: String!): [GateGuardianLog!]
@@ -2670,6 +2733,11 @@ type Session {
   loggedInAt: String!
   sessionId: String!
   userAgent: String!
+}
+
+type SetCompanyApplicationBoothNumberResponse {
+  boothNumber: String
+  errors: [FieldError!]
 }
 
 enum SortOrder {

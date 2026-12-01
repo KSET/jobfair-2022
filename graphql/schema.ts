@@ -33,6 +33,20 @@ export type Scalars = {
   Upload: { input: unknown; output: unknown; }
 };
 
+export type IAdminFloorPlan = {
+  applications: Array<IAdminFloorPlanApplication>;
+  plan?: Maybe<IFloorPlan>;
+};
+
+export type IAdminFloorPlanApplication = {
+  accepted: Scalars['Boolean']['output'];
+  boothApproved: Scalars['Boolean']['output'];
+  boothNumber?: Maybe<Scalars['String']['output']>;
+  brandName: Scalars['String']['output'];
+  companyUid: Scalars['String']['output'];
+  logoUrl?: Maybe<Scalars['String']['output']>;
+};
+
 export type IApplicationCocktail = {
   createdAt: Scalars['DateTimeISO']['output'];
   name: Scalars['String']['output'];
@@ -678,6 +692,7 @@ export type ICompanyApplication = {
   _count?: Maybe<ICompanyApplicationCount>;
   approval?: Maybe<ICompanyApplicationApproval>;
   booth?: Maybe<Scalars['String']['output']>;
+  boothNumber?: Maybe<Scalars['String']['output']>;
   cocktail?: Maybe<IApplicationCocktail>;
   contactPerson?: Maybe<ICompanyApplicationContactPerson>;
   createdAt: Scalars['DateTimeISO']['output'];
@@ -823,6 +838,11 @@ export type ICompanyApplicationForCompanyIdForSeasonIdCompoundUniqueInput = {
   forSeasonId: Scalars['Int']['input'];
 };
 
+export type ICompanyApplicationForSeasonIdBoothNumberCompoundUniqueInput = {
+  boothNumber: Scalars['String']['input'];
+  forSeasonId: Scalars['Int']['input'];
+};
+
 export type ICompanyApplicationListRelationFilter = {
   every?: InputMaybe<ICompanyApplicationWhereInput>;
   none?: InputMaybe<ICompanyApplicationWhereInput>;
@@ -853,6 +873,7 @@ export type ICompanyApplicationOrderByWithRelationInput = {
 
 export enum ICompanyApplicationScalarFieldEnum {
   Booth = 'booth',
+  BoothNumber = 'boothNumber',
   ContactPersonId = 'contactPersonId',
   CreatedAt = 'createdAt',
   FeedbackFormId = 'feedbackFormId',
@@ -897,6 +918,7 @@ export type ICompanyApplicationWhereUniqueInput = {
   forCompany?: InputMaybe<ICompanyRelationFilter>;
   forCompanyId_forSeasonId?: InputMaybe<ICompanyApplicationForCompanyIdForSeasonIdCompoundUniqueInput>;
   forSeason?: InputMaybe<ISeasonRelationFilter>;
+  forSeasonId_boothNumber?: InputMaybe<ICompanyApplicationForSeasonIdBoothNumberCompoundUniqueInput>;
   fusion?: InputMaybe<IApplicationFusionNullableRelationFilter>;
   internships?: InputMaybe<IApplicationInternshipListRelationFilter>;
   panel?: InputMaybe<ICompanyPanelNullableRelationFilter>;
@@ -1429,6 +1451,36 @@ export type IFloatFilter = {
   notIn?: InputMaybe<Array<Scalars['Float']['input']>>;
 };
 
+export type IFloorPlan = {
+  booths: Array<IFloorPlanBooth>;
+  viewBox: Array<Scalars['Float']['output']>;
+};
+
+export type IFloorPlanBooth = {
+  company?: Maybe<IFloorPlanCompany>;
+  number: Scalars['String']['output'];
+  shapes: Array<IFloorPlanShape>;
+};
+
+export type IFloorPlanCompany = {
+  brandName: Scalars['String']['output'];
+  logoUrl?: Maybe<Scalars['String']['output']>;
+  uid: Scalars['String']['output'];
+};
+
+export type IFloorPlanShape = {
+  attrs: IFloorPlanShapeAttrs;
+  tag: Scalars['String']['output'];
+};
+
+export type IFloorPlanShapeAttrs = {
+  height?: Maybe<Scalars['Float']['output']>;
+  points?: Maybe<Array<Array<Scalars['Float']['output']>>>;
+  width?: Maybe<Scalars['Float']['output']>;
+  x?: Maybe<Scalars['Float']['output']>;
+  y?: Maybe<Scalars['Float']['output']>;
+};
+
 export type IFusionsCreateInput = {
   category: Scalars['String']['input'];
   descriptionEn: Scalars['String']['input'];
@@ -1625,6 +1677,13 @@ export type IImageWhereInput = {
   uploader?: InputMaybe<IUserRelationFilter>;
 };
 
+export type IImportBoothNumbersResponse = {
+  applications?: Maybe<Array<IAdminFloorPlanApplication>>;
+  errors: Array<Scalars['String']['output']>;
+  updated: Scalars['Int']['output'];
+  warnings: Array<Scalars['String']['output']>;
+};
+
 export type IIndustry = {
   _count?: Maybe<IIndustryCount>;
   name: Scalars['String']['output'];
@@ -1774,6 +1833,7 @@ export type IMutation = {
   editGalleryImage?: Maybe<ICreateGalleryImageResponse>;
   editNews?: Maybe<INewsCreateResponse>;
   gateGuardianScan?: Maybe<IGateGuardianScanResponse>;
+  importBoothNumbers: IImportBoothNumbersResponse;
   linkUnmatchedInternship: IApplicationInternship;
   login: IAuthResponse;
   logout: Scalars['Boolean']['output'];
@@ -1792,6 +1852,7 @@ export type IMutation = {
   scanUserQr?: Maybe<ICompanyScanUserQrResponse>;
   scanUserQrRefine?: Maybe<ICompanyScanUserQrResponse>;
   setCompanyAccountManagers?: Maybe<Array<ICompanyAccountManager>>;
+  setCompanyApplicationBoothNumber: ISetCompanyApplicationBoothNumberResponse;
   swapGalleryImageOrder: Scalars['Boolean']['output'];
   swapPartnerOrder: Scalars['Boolean']['output'];
   swapSponsorOrder: Scalars['Boolean']['output'];
@@ -2006,6 +2067,12 @@ export type IMutationGateGuardianScanArgs = {
 };
 
 
+export type IMutationImportBoothNumbersArgs = {
+  file: Scalars['Upload']['input'];
+  season: Scalars['String']['input'];
+};
+
+
 export type IMutationLinkUnmatchedInternshipArgs = {
   input: ILinkUnmatchedInternshipInput;
 };
@@ -2099,6 +2166,13 @@ export type IMutationSetCompanyAccountManagersArgs = {
   company: Scalars['String']['input'];
   season: Scalars['String']['input'];
   users: Array<Scalars['String']['input']>;
+};
+
+
+export type IMutationSetCompanyApplicationBoothNumberArgs = {
+  boothNumber?: InputMaybe<Scalars['String']['input']>;
+  company: Scalars['String']['input'];
+  season: Scalars['String']['input'];
 };
 
 
@@ -2594,6 +2668,7 @@ export type IPressReleaseWithFilesCreateInput = {
 
 export type IQuery = {
   accountManagerUsers: Array<IUser>;
+  adminFloorPlan?: Maybe<IAdminFloorPlan>;
   allGalleryImages: Array<IGalleryImage>;
   allNews: Array<INews>;
   allTranslationsFor: Array<ITranslation>;
@@ -2617,6 +2692,7 @@ export type IQuery = {
   currentSeason?: Maybe<ISeason>;
   eventLog: IEventLogPaginationResult;
   findFirstTranslation?: Maybe<ITranslation>;
+  floorPlan?: Maybe<IFloorPlan>;
   galleryImageItemByUid?: Maybe<IGalleryImage>;
   galleryImages: Array<IGalleryImage>;
   gateGuardianScanList?: Maybe<Array<IGateGuardianLog>>;
@@ -2664,6 +2740,11 @@ export type IQuery = {
   userCompanyComponentRating?: Maybe<IUserCompanyComponentRating>;
   userCompanyComponentRatings: Array<IUserCompanyComponentRating>;
   users: Array<IUser>;
+};
+
+
+export type IQueryAdminFloorPlanArgs = {
+  season: Scalars['String']['input'];
 };
 
 
@@ -3828,6 +3909,11 @@ export type ISession = {
   loggedInAt: Scalars['String']['output'];
   sessionId: Scalars['String']['output'];
   userAgent: Scalars['String']['output'];
+};
+
+export type ISetCompanyApplicationBoothNumberResponse = {
+  boothNumber?: Maybe<Scalars['String']['output']>;
+  errors?: Maybe<Array<IFieldError>>;
 };
 
 export enum ISortOrder {
@@ -5565,6 +5651,59 @@ export type ILinkUnmatchedInternshipMutationVariables = Exact<{
 
 export type ILinkUnmatchedInternshipMutation = ILinkUnmatchedInternshipMutation_Mutation;
 
+export type IPageAdminSeasonFloorPlan_BaseQuery_adminFloorPlan_AdminFloorPlan_plan_FloorPlan_booths_FloorPlanBooth_shapes_FloorPlanShape_attrs_FloorPlanShapeAttrs = { x?: number | null, y?: number | null, width?: number | null, height?: number | null, points?: Array<Array<number>> | null };
+
+export type IPageAdminSeasonFloorPlan_BaseQuery_adminFloorPlan_AdminFloorPlan_plan_FloorPlan_booths_FloorPlanBooth_shapes_FloorPlanShape = { tag: string, attrs: IPageAdminSeasonFloorPlan_BaseQuery_adminFloorPlan_AdminFloorPlan_plan_FloorPlan_booths_FloorPlanBooth_shapes_FloorPlanShape_attrs_FloorPlanShapeAttrs };
+
+export type IPageAdminSeasonFloorPlan_BaseQuery_adminFloorPlan_AdminFloorPlan_plan_FloorPlan_booths_FloorPlanBooth = { number: string, shapes: Array<IPageAdminSeasonFloorPlan_BaseQuery_adminFloorPlan_AdminFloorPlan_plan_FloorPlan_booths_FloorPlanBooth_shapes_FloorPlanShape> };
+
+export type IPageAdminSeasonFloorPlan_BaseQuery_adminFloorPlan_AdminFloorPlan_plan_FloorPlan = { viewBox: Array<number>, booths: Array<IPageAdminSeasonFloorPlan_BaseQuery_adminFloorPlan_AdminFloorPlan_plan_FloorPlan_booths_FloorPlanBooth> };
+
+export type IPageAdminSeasonFloorPlan_BaseQuery_adminFloorPlan_AdminFloorPlan_applications_AdminFloorPlanApplication = { companyUid: string, brandName: string, boothNumber?: string | null, accepted: boolean, boothApproved: boolean, logoUrl?: string | null };
+
+export type IPageAdminSeasonFloorPlan_BaseQuery_adminFloorPlan_AdminFloorPlan = { plan?: IPageAdminSeasonFloorPlan_BaseQuery_adminFloorPlan_AdminFloorPlan_plan_FloorPlan | null, applications: Array<IPageAdminSeasonFloorPlan_BaseQuery_adminFloorPlan_AdminFloorPlan_applications_AdminFloorPlanApplication> };
+
+export type IPageAdminSeasonFloorPlan_BaseQuery_Query = { adminFloorPlan?: IPageAdminSeasonFloorPlan_BaseQuery_adminFloorPlan_AdminFloorPlan | null };
+
+
+export type IPageAdminSeasonFloorPlan_BaseQueryVariables = Exact<{
+  season: Scalars['String']['input'];
+}>;
+
+
+export type IPageAdminSeasonFloorPlan_BaseQuery = IPageAdminSeasonFloorPlan_BaseQuery_Query;
+
+export type IPageAdminSeasonFloorPlan_SetBoothNumberMutation_setCompanyApplicationBoothNumber_SetCompanyApplicationBoothNumberResponse_errors_FieldError = { field: string, message: string };
+
+export type IPageAdminSeasonFloorPlan_SetBoothNumberMutation_setCompanyApplicationBoothNumber_SetCompanyApplicationBoothNumberResponse = { boothNumber?: string | null, errors?: Array<IPageAdminSeasonFloorPlan_SetBoothNumberMutation_setCompanyApplicationBoothNumber_SetCompanyApplicationBoothNumberResponse_errors_FieldError> | null };
+
+export type IPageAdminSeasonFloorPlan_SetBoothNumberMutation_Mutation = { setCompanyApplicationBoothNumber: IPageAdminSeasonFloorPlan_SetBoothNumberMutation_setCompanyApplicationBoothNumber_SetCompanyApplicationBoothNumberResponse };
+
+
+export type IPageAdminSeasonFloorPlan_SetBoothNumberMutationVariables = Exact<{
+  season: Scalars['String']['input'];
+  company: Scalars['String']['input'];
+  boothNumber?: InputMaybe<Scalars['String']['input']>;
+}>;
+
+
+export type IPageAdminSeasonFloorPlan_SetBoothNumberMutation = IPageAdminSeasonFloorPlan_SetBoothNumberMutation_Mutation;
+
+export type IPageAdminSeasonFloorPlan_ImportBoothNumbersMutation_importBoothNumbers_ImportBoothNumbersResponse_applications_AdminFloorPlanApplication = { companyUid: string, brandName: string, boothNumber?: string | null, accepted: boolean, boothApproved: boolean, logoUrl?: string | null };
+
+export type IPageAdminSeasonFloorPlan_ImportBoothNumbersMutation_importBoothNumbers_ImportBoothNumbersResponse = { updated: number, errors: Array<string>, warnings: Array<string>, applications?: Array<IPageAdminSeasonFloorPlan_ImportBoothNumbersMutation_importBoothNumbers_ImportBoothNumbersResponse_applications_AdminFloorPlanApplication> | null };
+
+export type IPageAdminSeasonFloorPlan_ImportBoothNumbersMutation_Mutation = { importBoothNumbers: IPageAdminSeasonFloorPlan_ImportBoothNumbersMutation_importBoothNumbers_ImportBoothNumbersResponse };
+
+
+export type IPageAdminSeasonFloorPlan_ImportBoothNumbersMutationVariables = Exact<{
+  season: Scalars['String']['input'];
+  file: Scalars['Upload']['input'];
+}>;
+
+
+export type IPageAdminSeasonFloorPlan_ImportBoothNumbersMutation = IPageAdminSeasonFloorPlan_ImportBoothNumbersMutation_Mutation;
+
 export type IPageAdminSeasonLiveVoteResults_DataQuery_liveVoteResults_LiveVoteResult = { option: string, voteCount: number };
 
 export type IPageAdminSeasonLiveVoteResults_DataQuery_liveVoteComments_LiveVoteComment_forUser_User = { name: string };
@@ -5806,6 +5945,24 @@ export type IPageCompanyUidRate_DeleteMutationVariables = Exact<{
 
 
 export type IPageCompanyUidRate_DeleteMutation = IPageCompanyUidRate_DeleteMutation_Mutation;
+
+export type IPageFloorPlan_BaseQuery_floorPlan_FloorPlan_booths_FloorPlanBooth_shapes_FloorPlanShape_attrs_FloorPlanShapeAttrs = { x?: number | null, y?: number | null, width?: number | null, height?: number | null, points?: Array<Array<number>> | null };
+
+export type IPageFloorPlan_BaseQuery_floorPlan_FloorPlan_booths_FloorPlanBooth_shapes_FloorPlanShape = { tag: string, attrs: IPageFloorPlan_BaseQuery_floorPlan_FloorPlan_booths_FloorPlanBooth_shapes_FloorPlanShape_attrs_FloorPlanShapeAttrs };
+
+export type IPageFloorPlan_BaseQuery_floorPlan_FloorPlan_booths_FloorPlanBooth_company_FloorPlanCompany = { uid: string, brandName: string, logoUrl?: string | null };
+
+export type IPageFloorPlan_BaseQuery_floorPlan_FloorPlan_booths_FloorPlanBooth = { number: string, shapes: Array<IPageFloorPlan_BaseQuery_floorPlan_FloorPlan_booths_FloorPlanBooth_shapes_FloorPlanShape>, company?: IPageFloorPlan_BaseQuery_floorPlan_FloorPlan_booths_FloorPlanBooth_company_FloorPlanCompany | null };
+
+export type IPageFloorPlan_BaseQuery_floorPlan_FloorPlan = { viewBox: Array<number>, booths: Array<IPageFloorPlan_BaseQuery_floorPlan_FloorPlan_booths_FloorPlanBooth> };
+
+export type IPageFloorPlan_BaseQuery_Query = { floorPlan?: IPageFloorPlan_BaseQuery_floorPlan_FloorPlan | null };
+
+
+export type IPageFloorPlan_BaseQueryVariables = Exact<{ [key: string]: never; }>;
+
+
+export type IPageFloorPlan_BaseQuery = IPageFloorPlan_BaseQuery_Query;
 
 export type IPageGateGuardian_ScanMutation_gateGuardianScan_GateGuardianScanResponse_user_User = { name: string, phone: string };
 
@@ -6218,6 +6375,8 @@ export type DirectiveResolverFn<TResult = {}, TParent = {}, TContext = {}, TArgs
 
 /** Mapping between all available schema types and the resolvers types */
 export type IResolversTypes = {
+  AdminFloorPlan: ResolverTypeWrapper<IAdminFloorPlan>;
+  AdminFloorPlanApplication: ResolverTypeWrapper<IAdminFloorPlanApplication>;
   ApplicationCocktail: ResolverTypeWrapper<IApplicationCocktail>;
   ApplicationCocktailNullableRelationFilter: IApplicationCocktailNullableRelationFilter;
   ApplicationCocktailOrderByWithRelationInput: IApplicationCocktailOrderByWithRelationInput;
@@ -6303,6 +6462,7 @@ export type IResolversTypes = {
   CompanyApplicationFeedback: ResolverTypeWrapper<ICompanyApplicationFeedback>;
   CompanyApplicationFeedbackCreateInput: ICompanyApplicationFeedbackCreateInput;
   CompanyApplicationForCompanyIdForSeasonIdCompoundUniqueInput: ICompanyApplicationForCompanyIdForSeasonIdCompoundUniqueInput;
+  CompanyApplicationForSeasonIdBoothNumberCompoundUniqueInput: ICompanyApplicationForSeasonIdBoothNumberCompoundUniqueInput;
   CompanyApplicationListRelationFilter: ICompanyApplicationListRelationFilter;
   CompanyApplicationOrderByRelationAggregateInput: ICompanyApplicationOrderByRelationAggregateInput;
   CompanyApplicationOrderByWithRelationInput: ICompanyApplicationOrderByWithRelationInput;
@@ -6365,6 +6525,11 @@ export type IResolversTypes = {
   FileWhereInput: IFileWhereInput;
   Float: ResolverTypeWrapper<Scalars['Float']['output']>;
   FloatFilter: IFloatFilter;
+  FloorPlan: ResolverTypeWrapper<IFloorPlan>;
+  FloorPlanBooth: ResolverTypeWrapper<IFloorPlanBooth>;
+  FloorPlanCompany: ResolverTypeWrapper<IFloorPlanCompany>;
+  FloorPlanShape: ResolverTypeWrapper<IFloorPlanShape>;
+  FloorPlanShapeAttrs: ResolverTypeWrapper<IFloorPlanShapeAttrs>;
   FusionsCreateInput: IFusionsCreateInput;
   GalleryImage: ResolverTypeWrapper<IGalleryImage>;
   GalleryImageCreateInput: IGalleryImageCreateInput;
@@ -6385,6 +6550,7 @@ export type IResolversTypes = {
   ImageVariationRelationFilter: IImageVariationRelationFilter;
   ImageVariationWhereInput: IImageVariationWhereInput;
   ImageWhereInput: IImageWhereInput;
+  ImportBoothNumbersResponse: ResolverTypeWrapper<IImportBoothNumbersResponse>;
   Industry: ResolverTypeWrapper<IIndustry>;
   IndustryCount: ResolverTypeWrapper<IIndustryCount>;
   IndustryOrderByWithRelationInput: IIndustryOrderByWithRelationInput;
@@ -6508,6 +6674,7 @@ export type IResolversTypes = {
   SeasonWhereInput: ISeasonWhereInput;
   SeasonWhereUniqueInput: ISeasonWhereUniqueInput;
   Session: ResolverTypeWrapper<ISession>;
+  SetCompanyApplicationBoothNumberResponse: ResolverTypeWrapper<ISetCompanyApplicationBoothNumberResponse>;
   SortOrder: ISortOrder;
   SortOrderInput: ISortOrderInput;
   Sponsor: ResolverTypeWrapper<ISponsor>;
@@ -6555,6 +6722,8 @@ export type IResolversTypes = {
 
 /** Mapping between all available schema types and the resolvers parents */
 export type IResolversParentTypes = {
+  AdminFloorPlan: IAdminFloorPlan;
+  AdminFloorPlanApplication: IAdminFloorPlanApplication;
   ApplicationCocktail: IApplicationCocktail;
   ApplicationCocktailNullableRelationFilter: IApplicationCocktailNullableRelationFilter;
   ApplicationCocktailOrderByWithRelationInput: IApplicationCocktailOrderByWithRelationInput;
@@ -6637,6 +6806,7 @@ export type IResolversParentTypes = {
   CompanyApplicationFeedback: ICompanyApplicationFeedback;
   CompanyApplicationFeedbackCreateInput: ICompanyApplicationFeedbackCreateInput;
   CompanyApplicationForCompanyIdForSeasonIdCompoundUniqueInput: ICompanyApplicationForCompanyIdForSeasonIdCompoundUniqueInput;
+  CompanyApplicationForSeasonIdBoothNumberCompoundUniqueInput: ICompanyApplicationForSeasonIdBoothNumberCompoundUniqueInput;
   CompanyApplicationListRelationFilter: ICompanyApplicationListRelationFilter;
   CompanyApplicationOrderByRelationAggregateInput: ICompanyApplicationOrderByRelationAggregateInput;
   CompanyApplicationOrderByWithRelationInput: ICompanyApplicationOrderByWithRelationInput;
@@ -6696,6 +6866,11 @@ export type IResolversParentTypes = {
   FileWhereInput: IFileWhereInput;
   Float: Scalars['Float']['output'];
   FloatFilter: IFloatFilter;
+  FloorPlan: IFloorPlan;
+  FloorPlanBooth: IFloorPlanBooth;
+  FloorPlanCompany: IFloorPlanCompany;
+  FloorPlanShape: IFloorPlanShape;
+  FloorPlanShapeAttrs: IFloorPlanShapeAttrs;
   FusionsCreateInput: IFusionsCreateInput;
   GalleryImage: IGalleryImage;
   GalleryImageCreateInput: IGalleryImageCreateInput;
@@ -6716,6 +6891,7 @@ export type IResolversParentTypes = {
   ImageVariationRelationFilter: IImageVariationRelationFilter;
   ImageVariationWhereInput: IImageVariationWhereInput;
   ImageWhereInput: IImageWhereInput;
+  ImportBoothNumbersResponse: IImportBoothNumbersResponse;
   Industry: IIndustry;
   IndustryCount: IIndustryCount;
   IndustryOrderByWithRelationInput: IIndustryOrderByWithRelationInput;
@@ -6832,6 +7008,7 @@ export type IResolversParentTypes = {
   SeasonWhereInput: ISeasonWhereInput;
   SeasonWhereUniqueInput: ISeasonWhereUniqueInput;
   Session: ISession;
+  SetCompanyApplicationBoothNumberResponse: ISetCompanyApplicationBoothNumberResponse;
   SortOrderInput: ISortOrderInput;
   Sponsor: ISponsor;
   SponsorCreateInput: ISponsorCreateInput;
@@ -6872,6 +7049,22 @@ export type IResolversParentTypes = {
   ValidateVatResponse: IValidateVatResponse;
   VatData: IVatData;
   WorkshopsCreateInput: IWorkshopsCreateInput;
+};
+
+export type IAdminFloorPlanResolvers<ContextType = any, ParentType extends IResolversParentTypes['AdminFloorPlan'] = IResolversParentTypes['AdminFloorPlan']> = {
+  applications?: Resolver<Array<IResolversTypes['AdminFloorPlanApplication']>, ParentType, ContextType>;
+  plan?: Resolver<Maybe<IResolversTypes['FloorPlan']>, ParentType, ContextType>;
+  __isTypeOf?: IsTypeOfResolverFn<ParentType, ContextType>;
+};
+
+export type IAdminFloorPlanApplicationResolvers<ContextType = any, ParentType extends IResolversParentTypes['AdminFloorPlanApplication'] = IResolversParentTypes['AdminFloorPlanApplication']> = {
+  accepted?: Resolver<IResolversTypes['Boolean'], ParentType, ContextType>;
+  boothApproved?: Resolver<IResolversTypes['Boolean'], ParentType, ContextType>;
+  boothNumber?: Resolver<Maybe<IResolversTypes['String']>, ParentType, ContextType>;
+  brandName?: Resolver<IResolversTypes['String'], ParentType, ContextType>;
+  companyUid?: Resolver<IResolversTypes['String'], ParentType, ContextType>;
+  logoUrl?: Resolver<Maybe<IResolversTypes['String']>, ParentType, ContextType>;
+  __isTypeOf?: IsTypeOfResolverFn<ParentType, ContextType>;
 };
 
 export type IApplicationCocktailResolvers<ContextType = any, ParentType extends IResolversParentTypes['ApplicationCocktail'] = IResolversParentTypes['ApplicationCocktail']> = {
@@ -7096,6 +7289,7 @@ export type ICompanyApplicationResolvers<ContextType = any, ParentType extends I
   _count?: Resolver<Maybe<IResolversTypes['CompanyApplicationCount']>, ParentType, ContextType>;
   approval?: Resolver<Maybe<IResolversTypes['CompanyApplicationApproval']>, ParentType, ContextType>;
   booth?: Resolver<Maybe<IResolversTypes['String']>, ParentType, ContextType>;
+  boothNumber?: Resolver<Maybe<IResolversTypes['String']>, ParentType, ContextType>;
   cocktail?: Resolver<Maybe<IResolversTypes['ApplicationCocktail']>, ParentType, ContextType>;
   contactPerson?: Resolver<Maybe<IResolversTypes['CompanyApplicationContactPerson']>, ParentType, ContextType>;
   createdAt?: Resolver<IResolversTypes['DateTimeISO'], ParentType, ContextType>;
@@ -7366,6 +7560,41 @@ export type IFileCountResolvers<ContextType = any, ParentType extends IResolvers
   __isTypeOf?: IsTypeOfResolverFn<ParentType, ContextType>;
 };
 
+export type IFloorPlanResolvers<ContextType = any, ParentType extends IResolversParentTypes['FloorPlan'] = IResolversParentTypes['FloorPlan']> = {
+  booths?: Resolver<Array<IResolversTypes['FloorPlanBooth']>, ParentType, ContextType>;
+  viewBox?: Resolver<Array<IResolversTypes['Float']>, ParentType, ContextType>;
+  __isTypeOf?: IsTypeOfResolverFn<ParentType, ContextType>;
+};
+
+export type IFloorPlanBoothResolvers<ContextType = any, ParentType extends IResolversParentTypes['FloorPlanBooth'] = IResolversParentTypes['FloorPlanBooth']> = {
+  company?: Resolver<Maybe<IResolversTypes['FloorPlanCompany']>, ParentType, ContextType>;
+  number?: Resolver<IResolversTypes['String'], ParentType, ContextType>;
+  shapes?: Resolver<Array<IResolversTypes['FloorPlanShape']>, ParentType, ContextType>;
+  __isTypeOf?: IsTypeOfResolverFn<ParentType, ContextType>;
+};
+
+export type IFloorPlanCompanyResolvers<ContextType = any, ParentType extends IResolversParentTypes['FloorPlanCompany'] = IResolversParentTypes['FloorPlanCompany']> = {
+  brandName?: Resolver<IResolversTypes['String'], ParentType, ContextType>;
+  logoUrl?: Resolver<Maybe<IResolversTypes['String']>, ParentType, ContextType>;
+  uid?: Resolver<IResolversTypes['String'], ParentType, ContextType>;
+  __isTypeOf?: IsTypeOfResolverFn<ParentType, ContextType>;
+};
+
+export type IFloorPlanShapeResolvers<ContextType = any, ParentType extends IResolversParentTypes['FloorPlanShape'] = IResolversParentTypes['FloorPlanShape']> = {
+  attrs?: Resolver<IResolversTypes['FloorPlanShapeAttrs'], ParentType, ContextType>;
+  tag?: Resolver<IResolversTypes['String'], ParentType, ContextType>;
+  __isTypeOf?: IsTypeOfResolverFn<ParentType, ContextType>;
+};
+
+export type IFloorPlanShapeAttrsResolvers<ContextType = any, ParentType extends IResolversParentTypes['FloorPlanShapeAttrs'] = IResolversParentTypes['FloorPlanShapeAttrs']> = {
+  height?: Resolver<Maybe<IResolversTypes['Float']>, ParentType, ContextType>;
+  points?: Resolver<Maybe<Array<Array<IResolversTypes['Float']>>>, ParentType, ContextType>;
+  width?: Resolver<Maybe<IResolversTypes['Float']>, ParentType, ContextType>;
+  x?: Resolver<Maybe<IResolversTypes['Float']>, ParentType, ContextType>;
+  y?: Resolver<Maybe<IResolversTypes['Float']>, ParentType, ContextType>;
+  __isTypeOf?: IsTypeOfResolverFn<ParentType, ContextType>;
+};
+
 export type IGalleryImageResolvers<ContextType = any, ParentType extends IResolversParentTypes['GalleryImage'] = IResolversParentTypes['GalleryImage']> = {
   name?: Resolver<IResolversTypes['String'], ParentType, ContextType>;
   order?: Resolver<IResolversTypes['Int'], ParentType, ContextType>;
@@ -7428,6 +7657,14 @@ export type IImageVariationCountResolvers<ContextType = any, ParentType extends 
   forFull?: Resolver<IResolversTypes['Int'], ParentType, ContextType, Partial<IImageVariationCountForFullArgs>>;
   forOriginal?: Resolver<IResolversTypes['Int'], ParentType, ContextType, Partial<IImageVariationCountForOriginalArgs>>;
   forThumb?: Resolver<IResolversTypes['Int'], ParentType, ContextType, Partial<IImageVariationCountForThumbArgs>>;
+  __isTypeOf?: IsTypeOfResolverFn<ParentType, ContextType>;
+};
+
+export type IImportBoothNumbersResponseResolvers<ContextType = any, ParentType extends IResolversParentTypes['ImportBoothNumbersResponse'] = IResolversParentTypes['ImportBoothNumbersResponse']> = {
+  applications?: Resolver<Maybe<Array<IResolversTypes['AdminFloorPlanApplication']>>, ParentType, ContextType>;
+  errors?: Resolver<Array<IResolversTypes['String']>, ParentType, ContextType>;
+  updated?: Resolver<IResolversTypes['Int'], ParentType, ContextType>;
+  warnings?: Resolver<Array<IResolversTypes['String']>, ParentType, ContextType>;
   __isTypeOf?: IsTypeOfResolverFn<ParentType, ContextType>;
 };
 
@@ -7504,6 +7741,7 @@ export type IMutationResolvers<ContextType = any, ParentType extends IResolversP
   editGalleryImage?: Resolver<Maybe<IResolversTypes['CreateGalleryImageResponse']>, ParentType, ContextType, RequireFields<IMutationEditGalleryImageArgs, 'info' | 'uid'>>;
   editNews?: Resolver<Maybe<IResolversTypes['NewsCreateResponse']>, ParentType, ContextType, RequireFields<IMutationEditNewsArgs, 'info' | 'uid'>>;
   gateGuardianScan?: Resolver<Maybe<IResolversTypes['GateGuardianScanResponse']>, ParentType, ContextType, RequireFields<IMutationGateGuardianScanArgs, 'eventType' | 'eventUid' | 'userUid'>>;
+  importBoothNumbers?: Resolver<IResolversTypes['ImportBoothNumbersResponse'], ParentType, ContextType, RequireFields<IMutationImportBoothNumbersArgs, 'file' | 'season'>>;
   linkUnmatchedInternship?: Resolver<IResolversTypes['ApplicationInternship'], ParentType, ContextType, RequireFields<IMutationLinkUnmatchedInternshipArgs, 'input'>>;
   login?: Resolver<IResolversTypes['AuthResponse'], ParentType, ContextType, RequireFields<IMutationLoginArgs, 'identifier' | 'password'>>;
   logout?: Resolver<IResolversTypes['Boolean'], ParentType, ContextType>;
@@ -7522,6 +7760,7 @@ export type IMutationResolvers<ContextType = any, ParentType extends IResolversP
   scanUserQr?: Resolver<Maybe<IResolversTypes['CompanyScanUserQrResponse']>, ParentType, ContextType, RequireFields<IMutationScanUserQrArgs, 'userUid'>>;
   scanUserQrRefine?: Resolver<Maybe<IResolversTypes['CompanyScanUserQrResponse']>, ParentType, ContextType, RequireFields<IMutationScanUserQrRefineArgs, 'refineData' | 'userUid'>>;
   setCompanyAccountManagers?: Resolver<Maybe<Array<IResolversTypes['CompanyAccountManager']>>, ParentType, ContextType, RequireFields<IMutationSetCompanyAccountManagersArgs, 'company' | 'season' | 'users'>>;
+  setCompanyApplicationBoothNumber?: Resolver<IResolversTypes['SetCompanyApplicationBoothNumberResponse'], ParentType, ContextType, RequireFields<IMutationSetCompanyApplicationBoothNumberArgs, 'company' | 'season'>>;
   swapGalleryImageOrder?: Resolver<IResolversTypes['Boolean'], ParentType, ContextType, RequireFields<IMutationSwapGalleryImageOrderArgs, 'orderA' | 'orderB'>>;
   swapPartnerOrder?: Resolver<IResolversTypes['Boolean'], ParentType, ContextType, RequireFields<IMutationSwapPartnerOrderArgs, 'orderA' | 'orderB' | 'season'>>;
   swapSponsorOrder?: Resolver<IResolversTypes['Boolean'], ParentType, ContextType, RequireFields<IMutationSwapSponsorOrderArgs, 'orderA' | 'orderB' | 'season'>>;
@@ -7633,6 +7872,7 @@ export type IPressReleaseResolvers<ContextType = any, ParentType extends IResolv
 
 export type IQueryResolvers<ContextType = any, ParentType extends IResolversParentTypes['Query'] = IResolversParentTypes['Query']> = {
   accountManagerUsers?: Resolver<Array<IResolversTypes['User']>, ParentType, ContextType>;
+  adminFloorPlan?: Resolver<Maybe<IResolversTypes['AdminFloorPlan']>, ParentType, ContextType, RequireFields<IQueryAdminFloorPlanArgs, 'season'>>;
   allGalleryImages?: Resolver<Array<IResolversTypes['GalleryImage']>, ParentType, ContextType>;
   allNews?: Resolver<Array<IResolversTypes['News']>, ParentType, ContextType, Partial<IQueryAllNewsArgs>>;
   allTranslationsFor?: Resolver<Array<IResolversTypes['Translation']>, ParentType, ContextType, RequireFields<IQueryAllTranslationsForArgs, 'language'>>;
@@ -7656,6 +7896,7 @@ export type IQueryResolvers<ContextType = any, ParentType extends IResolversPare
   currentSeason?: Resolver<Maybe<IResolversTypes['Season']>, ParentType, ContextType>;
   eventLog?: Resolver<IResolversTypes['EventLogPaginationResult'], ParentType, ContextType, RequireFields<IQueryEventLogArgs, 'page' | 'perPage'>>;
   findFirstTranslation?: Resolver<Maybe<IResolversTypes['Translation']>, ParentType, ContextType, Partial<IQueryFindFirstTranslationArgs>>;
+  floorPlan?: Resolver<Maybe<IResolversTypes['FloorPlan']>, ParentType, ContextType>;
   galleryImageItemByUid?: Resolver<Maybe<IResolversTypes['GalleryImage']>, ParentType, ContextType, RequireFields<IQueryGalleryImageItemByUidArgs, 'uid'>>;
   galleryImages?: Resolver<Array<IResolversTypes['GalleryImage']>, ParentType, ContextType, Partial<IQueryGalleryImagesArgs>>;
   gateGuardianScanList?: Resolver<Maybe<Array<IResolversTypes['GateGuardianLog']>>, ParentType, ContextType, RequireFields<IQueryGateGuardianScanListArgs, 'season'>>;
@@ -7902,6 +8143,12 @@ export type ISessionResolvers<ContextType = any, ParentType extends IResolversPa
   __isTypeOf?: IsTypeOfResolverFn<ParentType, ContextType>;
 };
 
+export type ISetCompanyApplicationBoothNumberResponseResolvers<ContextType = any, ParentType extends IResolversParentTypes['SetCompanyApplicationBoothNumberResponse'] = IResolversParentTypes['SetCompanyApplicationBoothNumberResponse']> = {
+  boothNumber?: Resolver<Maybe<IResolversTypes['String']>, ParentType, ContextType>;
+  errors?: Resolver<Maybe<Array<IResolversTypes['FieldError']>>, ParentType, ContextType>;
+  __isTypeOf?: IsTypeOfResolverFn<ParentType, ContextType>;
+};
+
 export type ISponsorResolvers<ContextType = any, ParentType extends IResolversParentTypes['Sponsor'] = IResolversParentTypes['Sponsor']> = {
   name?: Resolver<IResolversTypes['String'], ParentType, ContextType>;
   order?: Resolver<IResolversTypes['Int'], ParentType, ContextType>;
@@ -8038,6 +8285,8 @@ export type IVatDataResolvers<ContextType = any, ParentType extends IResolversPa
 };
 
 export type IResolvers<ContextType = any> = {
+  AdminFloorPlan?: IAdminFloorPlanResolvers<ContextType>;
+  AdminFloorPlanApplication?: IAdminFloorPlanApplicationResolvers<ContextType>;
   ApplicationCocktail?: IApplicationCocktailResolvers<ContextType>;
   ApplicationCocktailType?: IApplicationCocktailTypeResolvers<ContextType>;
   ApplicationFusion?: IApplicationFusionResolvers<ContextType>;
@@ -8088,6 +8337,11 @@ export type IResolvers<ContextType = any> = {
   FieldError?: IFieldErrorResolvers<ContextType>;
   File?: IFileResolvers<ContextType>;
   FileCount?: IFileCountResolvers<ContextType>;
+  FloorPlan?: IFloorPlanResolvers<ContextType>;
+  FloorPlanBooth?: IFloorPlanBoothResolvers<ContextType>;
+  FloorPlanCompany?: IFloorPlanCompanyResolvers<ContextType>;
+  FloorPlanShape?: IFloorPlanShapeResolvers<ContextType>;
+  FloorPlanShapeAttrs?: IFloorPlanShapeAttrsResolvers<ContextType>;
   GalleryImage?: IGalleryImageResolvers<ContextType>;
   GateGuardianLog?: IGateGuardianLogResolvers<ContextType>;
   GateGuardianScanResponse?: IGateGuardianScanResponseResolvers<ContextType>;
@@ -8095,6 +8349,7 @@ export type IResolvers<ContextType = any> = {
   ImageCount?: IImageCountResolvers<ContextType>;
   ImageVariation?: IImageVariationResolvers<ContextType>;
   ImageVariationCount?: IImageVariationCountResolvers<ContextType>;
+  ImportBoothNumbersResponse?: IImportBoothNumbersResponseResolvers<ContextType>;
   Industry?: IIndustryResolvers<ContextType>;
   IndustryCount?: IIndustryCountResolvers<ContextType>;
   LiveVote?: ILiveVoteResolvers<ContextType>;
@@ -8130,6 +8385,7 @@ export type IResolvers<ContextType = any> = {
   Season?: ISeasonResolvers<ContextType>;
   SeasonCount?: ISeasonCountResolvers<ContextType>;
   Session?: ISessionResolvers<ContextType>;
+  SetCompanyApplicationBoothNumberResponse?: ISetCompanyApplicationBoothNumberResponseResolvers<ContextType>;
   Sponsor?: ISponsorResolvers<ContextType>;
   SyncResult?: ISyncResultResolvers<ContextType>;
   Translation?: ITranslationResolvers<ContextType>;
@@ -9826,6 +10082,68 @@ export const LinkUnmatchedInternship = gql`
   }
 }
     `;
+export const PageAdminSeasonFloorPlan_Base = gql`
+    query PageAdminSeasonFloorPlan_Base($season: String!) {
+  adminFloorPlan(season: $season) {
+    plan {
+      viewBox
+      booths {
+        number
+        shapes {
+          tag
+          attrs {
+            x
+            y
+            width
+            height
+            points
+          }
+        }
+      }
+    }
+    applications {
+      companyUid
+      brandName
+      boothNumber
+      accepted
+      boothApproved
+      logoUrl
+    }
+  }
+}
+    `;
+export const PageAdminSeasonFloorPlan_SetBoothNumber = gql`
+    mutation PageAdminSeasonFloorPlan_SetBoothNumber($season: String!, $company: String!, $boothNumber: String) {
+  setCompanyApplicationBoothNumber(
+    season: $season
+    company: $company
+    boothNumber: $boothNumber
+  ) {
+    boothNumber
+    errors {
+      field
+      message
+    }
+  }
+}
+    `;
+export const PageAdminSeasonFloorPlan_ImportBoothNumbers = gql`
+    mutation PageAdminSeasonFloorPlan_ImportBoothNumbers($season: String!, $file: Upload!) {
+  importBoothNumbers(season: $season, file: $file) {
+    updated
+    errors
+    warnings
+    applications {
+      companyUid
+      brandName
+      boothNumber
+      accepted
+      boothApproved
+      logoUrl
+    }
+  }
+}
+    `;
 export const PageAdminSeasonLiveVoteResults_Data = gql`
     query PageAdminSeasonLiveVoteResults_Data($seasonUid: String!) {
   liveVoteResults(seasonUid: $seasonUid) {
@@ -10081,6 +10399,31 @@ export const PageCompanyUidRate_Delete = gql`
     companyUid: $companyUid
     component: $component
   )
+}
+    `;
+export const PageFloorPlan_Base = gql`
+    query PageFloorPlan_Base {
+  floorPlan {
+    viewBox
+    booths {
+      number
+      shapes {
+        tag
+        attrs {
+          x
+          y
+          width
+          height
+          points
+        }
+      }
+      company {
+        uid
+        brandName
+        logoUrl
+      }
+    }
+  }
 }
     `;
 export const PageGateGuardian_Scan = gql`

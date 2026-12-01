@@ -35,6 +35,8 @@ export default {
     "./pages/admin/season/[season]/applications/approval.vue",
     "./pages/admin/season/[season]/quest-applicants.vue",
     "./pages/participants.vue",
+    "./pages/floor-plan.vue",
+    "./pages/admin/season/[season]/floor-plan.vue",
     "./pages/gate-guardian/**/*.vue",
     "./pages/admin/users/scanners.vue",
     "./pages/admin/season/[season]/applications/summer-internships-api.vue",

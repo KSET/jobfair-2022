@@ -1,0 +1,1435 @@
+{
+  "version": 1,
+  "source": "tlocrt-b1.pdf",
+  "viewBox": [
+    167.84,
+    541.12,
+    1209.51,
+    1026.26
+  ],
+  "booths": [
+    {
+      "number": "1",
+      "shapes": [
+        {
+          "tag": "rect",
+          "attrs": {
+            "x": 400.29,
+            "y": 568.13,
+            "width": 72.42,
+            "height": 51.2
+          }
+        }
+      ]
+    },
+    {
+      "number": "2",
+      "shapes": [
+        {
+          "tag": "rect",
+          "attrs": {
+            "x": 472.71,
+            "y": 568.13,
+            "width": 72.11,
+            "height": 51.2
+          }
+        }
+      ]
+    },
+    {
+      "number": "3",
+      "shapes": [
+        {
+          "tag": "rect",
+          "attrs": {
+            "x": 544.82,
+            "y": 568.13,
+            "width": 106.58,
+            "height": 51.2
+          }
+        }
+      ]
+    },
+    {
+      "number": "4",
+      "shapes": [
+        {
+          "tag": "rect",
+          "attrs": {
+            "x": 651.4,
+            "y": 568.13,
+            "width": 106.75,
+            "height": 51.2
+          }
+        }
+      ]
+    },
+    {
+      "number": "5",
+      "shapes": [
+        {
+          "tag": "rect",
+          "attrs": {
+            "x": 758.15,
+            "y": 568.13,
+            "width": 68.82,
+            "height": 51.2
+          }
+        }
+      ]
+    },
+    {
+      "number": "6",
+      "shapes": [
+        {
+          "tag": "rect",
+          "attrs": {
+            "x": 826.97,
+            "y": 568.13,
+            "width": 145.55,
+            "height": 51.2
+          }
+        }
+      ]
+    },
+    {
+      "number": "7",
+      "shapes": [
+        {
+          "tag": "rect",
+          "attrs": {
+            "x": 972.52,
+            "y": 568.13,
+            "width": 71.57,
+            "height": 51.2
+          }
+        }
+      ]
+    },
+    {
+      "number": "8",
+      "shapes": [
+        {
+          "tag": "rect",
+          "attrs": {
+            "x": 1044.09,
+            "y": 568.13,
+            "width": 72.63,
+            "height": 51.2
+          }
+        }
+      ]
+    },
+    {
+      "number": "9",
+      "shapes": [
+        {
+          "tag": "rect",
+          "attrs": {
+            "x": 1116.72,
+            "y": 568.13,
+            "width": 107.8,
+            "height": 51.2
+          }
+        }
+      ]
+    },
+    {
+      "number": "10",
+      "shapes": [
+        {
+          "tag": "rect",
+          "attrs": {
+            "x": 1224.52,
+            "y": 568.13,
+            "width": 113.21,
+            "height": 51.2
+          }
+        }
+      ]
+    },
+    {
+      "number": "11",
+      "shapes": [
+        {
+          "tag": "rect",
+          "attrs": {
+            "x": 1296.72,
+            "y": 728.32,
+            "width": 53.63,
+            "height": 71.74
+          }
+        }
+      ]
+    },
+    {
+      "number": "12",
+      "shapes": [
+        {
+          "tag": "rect",
+          "attrs": {
+            "x": 1296.72,
+            "y": 800.06,
+            "width": 53.63,
+            "height": 105.88
+          }
+        }
+      ]
+    },
+    {
+      "number": "13",
+      "shapes": [
+        {
+          "tag": "rect",
+          "attrs": {
+            "x": 1296.72,
+            "y": 905.94,
+            "width": 53.63,
+            "height": 69.25
+          }
+        }
+      ]
+    },
+    {
+      "number": "14",
+      "shapes": [
+        {
+          "tag": "rect",
+          "attrs": {
+            "x": 1296.72,
+            "y": 975.19,
+            "width": 53.63,
+            "height": 73.05
+          }
+        }
+      ]
+    },
+    {
+      "number": "15",
+      "shapes": [
+        {
+          "tag": "rect",
+          "attrs": {
+            "x": 1296.72,
+            "y": 1048.24,
+            "width": 53.63,
+            "height": 73.44
+          }
+        }
+      ]
+    },
+    {
+      "number": "16",
+      "shapes": [
+        {
+          "tag": "rect",
+          "attrs": {
+            "x": 1296.72,
+            "y": 1121.68,
+            "width": 53.63,
+            "height": 108.49
+          }
+        }
+      ]
+    },
+    {
+      "number": "17",
+      "shapes": [
+        {
+          "tag": "rect",
+          "attrs": {
+            "x": 1296.72,
+            "y": 1230.17,
+            "width": 53.63,
+            "height": 69.84
+          }
+        }
+      ]
+    },
+    {
+      "number": "18",
+      "shapes": [
+        {
+          "tag": "rect",
+          "attrs": {
+            "x": 1296.72,
+            "y": 1300.01,
+            "width": 53.63,
+            "height": 70.13
+          }
+        }
+      ]
+    },
+    {
+      "number": "19",
+      "shapes": [
+        {
+          "tag": "rect",
+          "attrs": {
+            "x": 1296.72,
+            "y": 1370.15,
+            "width": 53.63,
+            "height": 74.58
+          }
+        }
+      ]
+    },
+    {
+      "number": "20",
+      "shapes": [
+        {
+          "tag": "rect",
+          "attrs": {
+            "x": 1022.63,
+            "y": 1486.64,
+            "width": 73.68,
+            "height": 53.74
+          }
+        }
+      ]
+    },
+    {
+      "number": "21",
+      "shapes": [
+        {
+          "tag": "rect",
+          "attrs": {
+            "x": 950.43,
+            "y": 1486.64,
+            "width": 72.2,
+            "height": 53.74
+          }
+        }
+      ]
+    },
+    {
+      "number": "22",
+      "shapes": [
+        {
+          "tag": "rect",
+          "attrs": {
+            "x": 736.25,
+            "y": 1486.64,
+            "width": 72.2,
+            "height": 53.74
+          }
+        }
+      ]
+    },
+    {
+      "number": "23",
+      "shapes": [
+        {
+          "tag": "rect",
+          "attrs": {
+            "x": 664.05,
+            "y": 1486.64,
+            "width": 72.2,
+            "height": 53.74
+          }
+        }
+      ]
+    },
+    {
+      "number": "24",
+      "shapes": [
+        {
+          "tag": "rect",
+          "attrs": {
+            "x": 472.71,
+            "y": 1486.64,
+            "width": 72.11,
+            "height": 53.74
+          }
+        }
+      ]
+    },
+    {
+      "number": "25",
+      "shapes": [
+        {
+          "tag": "rect",
+          "attrs": {
+            "x": 341.02,
+            "y": 1171.75,
+            "width": 107.4,
+            "height": 176.42
+          }
+        },
+        {
+          "tag": "rect",
+          "attrs": {
+            "x": 363.56,
+            "y": 1486.64,
+            "width": 109.15,
+            "height": 53.74
+          }
+        }
+      ]
+    },
+    {
+      "number": "26",
+      "shapes": [
+        {
+          "tag": "rect",
+          "attrs": {
+            "x": 209.19,
+            "y": 1353.07,
+            "width": 39.4,
+            "height": 54.21
+          }
+        }
+      ]
+    },
+    {
+      "number": "27",
+      "shapes": [
+        {
+          "tag": "rect",
+          "attrs": {
+            "x": 209.19,
+            "y": 1300.01,
+            "width": 39.4,
+            "height": 53.06
+          }
+        }
+      ]
+    },
+    {
+      "number": "28",
+      "shapes": [
+        {
+          "tag": "rect",
+          "attrs": {
+            "x": 209.19,
+            "y": 1243.11,
+            "width": 39.4,
+            "height": 56.9
+          }
+        }
+      ]
+    },
+    {
+      "number": "29",
+      "shapes": [
+        {
+          "tag": "rect",
+          "attrs": {
+            "x": 194.85,
+            "y": 1135.88,
+            "width": 53.74,
+            "height": 107.23
+          }
+        }
+      ]
+    },
+    {
+      "number": "30",
+      "shapes": [
+        {
+          "tag": "rect",
+          "attrs": {
+            "x": 194.85,
+            "y": 1065.15,
+            "width": 53.74,
+            "height": 70.73
+          }
+        }
+      ]
+    },
+    {
+      "number": "31",
+      "shapes": [
+        {
+          "tag": "rect",
+          "attrs": {
+            "x": 194.85,
+            "y": 992.17,
+            "width": 53.74,
+            "height": 72.98
+          }
+        }
+      ]
+    },
+    {
+      "number": "32",
+      "shapes": [
+        {
+          "tag": "rect",
+          "attrs": {
+            "x": 194.85,
+            "y": 919.4,
+            "width": 53.74,
+            "height": 72.77
+          }
+        }
+      ]
+    },
+    {
+      "number": "33",
+      "shapes": [
+        {
+          "tag": "rect",
+          "attrs": {
+            "x": 194.85,
+            "y": 845.71,
+            "width": 53.74,
+            "height": 73.69
+          }
+        }
+      ]
+    },
+    {
+      "number": "34",
+      "shapes": [
+        {
+          "tag": "rect",
+          "attrs": {
+            "x": 194.85,
+            "y": 778.78,
+            "width": 53.74,
+            "height": 66.93
+          }
+        }
+      ]
+    },
+    {
+      "number": "36",
+      "shapes": [
+        {
+          "tag": "rect",
+          "attrs": {
+            "x": 194.85,
+            "y": 677.46,
+            "width": 53.74,
+            "height": 101.32
+          }
+        }
+      ]
+    },
+    {
+      "number": "37",
+      "shapes": [
+        {
+          "tag": "rect",
+          "attrs": {
+            "x": 341.02,
+            "y": 737.91,
+            "width": 53.72,
+            "height": 74.53
+          }
+        }
+      ]
+    },
+    {
+      "number": "38",
+      "shapes": [
+        {
+          "tag": "rect",
+          "attrs": {
+            "x": 341.02,
+            "y": 812.44,
+            "width": 53.72,
+            "height": 106.96
+          }
+        }
+      ]
+    },
+    {
+      "number": "39",
+      "shapes": [
+        {
+          "tag": "rect",
+          "attrs": {
+            "x": 341.02,
+            "y": 919.4,
+            "width": 53.72,
+            "height": 72.77
+          }
+        }
+      ]
+    },
+    {
+      "number": "40",
+      "shapes": [
+        {
+          "tag": "rect",
+          "attrs": {
+            "x": 341.02,
+            "y": 992.17,
+            "width": 53.72,
+            "height": 72.98
+          }
+        }
+      ]
+    },
+    {
+      "number": "41",
+      "shapes": [
+        {
+          "tag": "rect",
+          "attrs": {
+            "x": 341.02,
+            "y": 1065.15,
+            "width": 53.72,
+            "height": 106.6
+          }
+        }
+      ]
+    },
+    {
+      "number": "42",
+      "shapes": [
+        {
+          "tag": "rect",
+          "attrs": {
+            "x": 394.73,
+            "y": 737.91,
+            "width": 53.68,
+            "height": 107.8
+          }
+        }
+      ]
+    },
+    {
+      "number": "43",
+      "shapes": [
+        {
+          "tag": "rect",
+          "attrs": {
+            "x": 394.73,
+            "y": 845.71,
+            "width": 53.68,
+            "height": 73.69
+          }
+        }
+      ]
+    },
+    {
+      "number": "44",
+      "shapes": [
+        {
+          "tag": "rect",
+          "attrs": {
+            "x": 394.73,
+            "y": 919.4,
+            "width": 53.68,
+            "height": 107.82
+          }
+        }
+      ]
+    },
+    {
+      "number": "45",
+      "shapes": [
+        {
+          "tag": "rect",
+          "attrs": {
+            "x": 394.73,
+            "y": 1027.21,
+            "width": 53.68,
+            "height": 73.31
+          }
+        }
+      ]
+    },
+    {
+      "number": "46",
+      "shapes": [
+        {
+          "tag": "rect",
+          "attrs": {
+            "x": 394.73,
+            "y": 1100.52,
+            "width": 53.68,
+            "height": 71.23
+          }
+        }
+      ]
+    },
+    {
+      "number": "47",
+      "shapes": [
+        {
+          "tag": "rect",
+          "attrs": {
+            "x": 528.09,
+            "y": 737.91,
+            "width": 53.73,
+            "height": 74.53
+          }
+        }
+      ]
+    },
+    {
+      "number": "48",
+      "shapes": [
+        {
+          "tag": "rect",
+          "attrs": {
+            "x": 528.09,
+            "y": 812.44,
+            "width": 53.73,
+            "height": 106.96
+          }
+        }
+      ]
+    },
+    {
+      "number": "49",
+      "shapes": [
+        {
+          "tag": "rect",
+          "attrs": {
+            "x": 528.09,
+            "y": 919.4,
+            "width": 53.73,
+            "height": 72.77
+          }
+        }
+      ]
+    },
+    {
+      "number": "50",
+      "shapes": [
+        {
+          "tag": "rect",
+          "attrs": {
+            "x": 528.09,
+            "y": 992.17,
+            "width": 53.73,
+            "height": 72.98
+          }
+        }
+      ]
+    },
+    {
+      "number": "51",
+      "shapes": [
+        {
+          "tag": "rect",
+          "attrs": {
+            "x": 528.09,
+            "y": 1065.15,
+            "width": 53.73,
+            "height": 106.6
+          }
+        }
+      ]
+    },
+    {
+      "number": "52",
+      "shapes": [
+        {
+          "tag": "rect",
+          "attrs": {
+            "x": 528.09,
+            "y": 1171.75,
+            "width": 53.73,
+            "height": 71.36
+          }
+        }
+      ]
+    },
+    {
+      "number": "53",
+      "shapes": [
+        {
+          "tag": "rect",
+          "attrs": {
+            "x": 528.09,
+            "y": 1243.11,
+            "width": 53.73,
+            "height": 75.03
+          }
+        }
+      ]
+    },
+    {
+      "number": "54",
+      "shapes": [
+        {
+          "tag": "rect",
+          "attrs": {
+            "x": 528.09,
+            "y": 1318.14,
+            "width": 107.38,
+            "height": 52
+          }
+        }
+      ]
+    },
+    {
+      "number": "55",
+      "shapes": [
+        {
+          "tag": "rect",
+          "attrs": {
+            "x": 581.82,
+            "y": 737.91,
+            "width": 53.65,
+            "height": 107.8
+          }
+        }
+      ]
+    },
+    {
+      "number": "56",
+      "shapes": [
+        {
+          "tag": "rect",
+          "attrs": {
+            "x": 581.82,
+            "y": 845.71,
+            "width": 53.65,
+            "height": 73.69
+          }
+        }
+      ]
+    },
+    {
+      "number": "57",
+      "shapes": [
+        {
+          "tag": "rect",
+          "attrs": {
+            "x": 581.82,
+            "y": 919.4,
+            "width": 53.65,
+            "height": 107.82
+          }
+        }
+      ]
+    },
+    {
+      "number": "58",
+      "shapes": [
+        {
+          "tag": "rect",
+          "attrs": {
+            "x": 581.82,
+            "y": 1027.21,
+            "width": 53.65,
+            "height": 108.67
+          }
+        }
+      ]
+    },
+    {
+      "number": "59",
+      "shapes": [
+        {
+          "tag": "rect",
+          "attrs": {
+            "x": 581.82,
+            "y": 1135.88,
+            "width": 53.65,
+            "height": 72.64
+          }
+        }
+      ]
+    },
+    {
+      "number": "60",
+      "shapes": [
+        {
+          "tag": "rect",
+          "attrs": {
+            "x": 581.82,
+            "y": 1208.52,
+            "width": 53.65,
+            "height": 109.62
+          }
+        }
+      ]
+    },
+    {
+      "number": "61",
+      "shapes": [
+        {
+          "tag": "rect",
+          "attrs": {
+            "x": 718.94,
+            "y": 737.91,
+            "width": 108.03,
+            "height": 53.96
+          }
+        }
+      ]
+    },
+    {
+      "number": "62",
+      "shapes": [
+        {
+          "tag": "rect",
+          "attrs": {
+            "x": 718.94,
+            "y": 791.86,
+            "width": 53.71,
+            "height": 105.43
+          }
+        }
+      ]
+    },
+    {
+      "number": "63",
+      "shapes": [
+        {
+          "tag": "rect",
+          "attrs": {
+            "x": 718.94,
+            "y": 897.29,
+            "width": 53.71,
+            "height": 77.9
+          }
+        }
+      ]
+    },
+    {
+      "number": "64",
+      "shapes": [
+        {
+          "tag": "rect",
+          "attrs": {
+            "x": 718.94,
+            "y": 975.19,
+            "width": 53.71,
+            "height": 106.31
+          }
+        }
+      ]
+    },
+    {
+      "number": "65",
+      "shapes": [
+        {
+          "tag": "rect",
+          "attrs": {
+            "x": 718.94,
+            "y": 1081.5,
+            "width": 53.71,
+            "height": 107.67
+          }
+        }
+      ]
+    },
+    {
+      "number": "66",
+      "shapes": [
+        {
+          "tag": "rect",
+          "attrs": {
+            "x": 718.94,
+            "y": 1189.17,
+            "width": 53.71,
+            "height": 72.93
+          }
+        }
+      ]
+    },
+    {
+      "number": "67",
+      "shapes": [
+        {
+          "tag": "rect",
+          "attrs": {
+            "x": 718.94,
+            "y": 1262.1,
+            "width": 53.71,
+            "height": 108.04
+          }
+        }
+      ]
+    },
+    {
+      "number": "68",
+      "shapes": [
+        {
+          "tag": "rect",
+          "attrs": {
+            "x": 772.65,
+            "y": 791.86,
+            "width": 54.32,
+            "height": 72.58
+          }
+        }
+      ]
+    },
+    {
+      "number": "69",
+      "shapes": [
+        {
+          "tag": "rect",
+          "attrs": {
+            "x": 772.65,
+            "y": 864.45,
+            "width": 54.32,
+            "height": 70.72
+          }
+        }
+      ]
+    },
+    {
+      "number": "70",
+      "shapes": [
+        {
+          "tag": "rect",
+          "attrs": {
+            "x": 772.65,
+            "y": 935.17,
+            "width": 54.32,
+            "height": 105.44
+          }
+        }
+      ]
+    },
+    {
+      "number": "71",
+      "shapes": [
+        {
+          "tag": "rect",
+          "attrs": {
+            "x": 772.65,
+            "y": 1040.61,
+            "width": 54.32,
+            "height": 73.88
+          }
+        }
+      ]
+    },
+    {
+      "number": "72",
+      "shapes": [
+        {
+          "tag": "rect",
+          "attrs": {
+            "x": 772.65,
+            "y": 1114.49,
+            "width": 54.32,
+            "height": 74.68
+          }
+        }
+      ]
+    },
+    {
+      "number": "73",
+      "shapes": [
+        {
+          "tag": "rect",
+          "attrs": {
+            "x": 772.65,
+            "y": 1189.17,
+            "width": 54.32,
+            "height": 104.45
+          }
+        }
+      ]
+    },
+    {
+      "number": "74",
+      "shapes": [
+        {
+          "tag": "rect",
+          "attrs": {
+            "x": 772.65,
+            "y": 1293.62,
+            "width": 54.32,
+            "height": 76.52
+          }
+        }
+      ]
+    },
+    {
+      "number": "75",
+      "shapes": [
+        {
+          "tag": "rect",
+          "attrs": {
+            "x": 908.45,
+            "y": 737.91,
+            "width": 53.63,
+            "height": 74.53
+          }
+        }
+      ]
+    },
+    {
+      "number": "76",
+      "shapes": [
+        {
+          "tag": "rect",
+          "attrs": {
+            "x": 908.45,
+            "y": 812.44,
+            "width": 53.63,
+            "height": 73.37
+          }
+        }
+      ]
+    },
+    {
+      "number": "77",
+      "shapes": [
+        {
+          "tag": "rect",
+          "attrs": {
+            "x": 908.45,
+            "y": 885.81,
+            "width": 53.63,
+            "height": 106.36
+          }
+        }
+      ]
+    },
+    {
+      "number": "78",
+      "shapes": [
+        {
+          "tag": "rect",
+          "attrs": {
+            "x": 908.45,
+            "y": 992.17,
+            "width": 53.63,
+            "height": 72.98
+          }
+        }
+      ]
+    },
+    {
+      "number": "79",
+      "shapes": [
+        {
+          "tag": "rect",
+          "attrs": {
+            "x": 908.45,
+            "y": 1065.15,
+            "width": 53.63,
+            "height": 70.73
+          }
+        }
+      ]
+    },
+    {
+      "number": "80",
+      "shapes": [
+        {
+          "tag": "rect",
+          "attrs": {
+            "x": 908.45,
+            "y": 1135.88,
+            "width": 53.63,
+            "height": 72.64
+          }
+        }
+      ]
+    },
+    {
+      "number": "81",
+      "shapes": [
+        {
+          "tag": "rect",
+          "attrs": {
+            "x": 908.45,
+            "y": 1208.52,
+            "width": 53.63,
+            "height": 104.52
+          }
+        }
+      ]
+    },
+    {
+      "number": "82",
+      "shapes": [
+        {
+          "tag": "rect",
+          "attrs": {
+            "x": 908.45,
+            "y": 1313.04,
+            "width": 107.36,
+            "height": 57.11
+          }
+        }
+      ]
+    },
+    {
+      "number": "83",
+      "shapes": [
+        {
+          "tag": "rect",
+          "attrs": {
+            "x": 962.08,
+            "y": 737.91,
+            "width": 53.72,
+            "height": 107.8
+          }
+        }
+      ]
+    },
+    {
+      "number": "84",
+      "shapes": [
+        {
+          "tag": "rect",
+          "attrs": {
+            "x": 962.08,
+            "y": 845.71,
+            "width": 53.72,
+            "height": 73.69
+          }
+        }
+      ]
+    },
+    {
+      "number": "85",
+      "shapes": [
+        {
+          "tag": "rect",
+          "attrs": {
+            "x": 962.08,
+            "y": 919.4,
+            "width": 53.72,
+            "height": 107.82
+          }
+        }
+      ]
+    },
+    {
+      "number": "86",
+      "shapes": [
+        {
+          "tag": "rect",
+          "attrs": {
+            "x": 962.08,
+            "y": 1027.21,
+            "width": 53.72,
+            "height": 108.67
+          }
+        }
+      ]
+    },
+    {
+      "number": "87",
+      "shapes": [
+        {
+          "tag": "rect",
+          "attrs": {
+            "x": 962.08,
+            "y": 1135.88,
+            "width": 53.72,
+            "height": 107.23
+          }
+        }
+      ]
+    },
+    {
+      "number": "88",
+      "shapes": [
+        {
+          "tag": "rect",
+          "attrs": {
+            "x": 962.08,
+            "y": 1243.11,
+            "width": 53.72,
+            "height": 69.93
+          }
+        }
+      ]
+    },
+    {
+      "number": "89",
+      "shapes": [
+        {
+          "tag": "rect",
+          "attrs": {
+            "x": 1096.32,
+            "y": 737.91,
+            "width": 107.53,
+            "height": 53.96
+          }
+        }
+      ]
+    },
+    {
+      "number": "90",
+      "shapes": [
+        {
+          "tag": "rect",
+          "attrs": {
+            "x": 1096.32,
+            "y": 791.86,
+            "width": 53.84,
+            "height": 109.53
+          }
+        }
+      ]
+    },
+    {
+      "number": "91",
+      "shapes": [
+        {
+          "tag": "rect",
+          "attrs": {
+            "x": 1096.32,
+            "y": 901.39,
+            "width": 53.84,
+            "height": 73.79
+          }
+        }
+      ]
+    },
+    {
+      "number": "92",
+      "shapes": [
+        {
+          "tag": "rect",
+          "attrs": {
+            "x": 1096.32,
+            "y": 975.19,
+            "width": 53.84,
+            "height": 106.31
+          }
+        }
+      ]
+    },
+    {
+      "number": "93",
+      "shapes": [
+        {
+          "tag": "rect",
+          "attrs": {
+            "x": 1096.32,
+            "y": 1081.5,
+            "width": 53.84,
+            "height": 107.67
+          }
+        }
+      ]
+    },
+    {
+      "number": "94",
+      "shapes": [
+        {
+          "tag": "rect",
+          "attrs": {
+            "x": 1096.32,
+            "y": 1189.17,
+            "width": 53.84,
+            "height": 72.93
+          }
+        }
+      ]
+    },
+    {
+      "number": "95",
+      "shapes": [
+        {
+          "tag": "rect",
+          "attrs": {
+            "x": 1096.32,
+            "y": 1262.1,
+            "width": 53.84,
+            "height": 108.04
+          }
+        }
+      ]
+    },
+    {
+      "number": "96",
+      "shapes": [
+        {
+          "tag": "rect",
+          "attrs": {
+            "x": 1150.16,
+            "y": 791.86,
+            "width": 53.69,
+            "height": 72.58
+          }
+        }
+      ]
+    },
+    {
+      "number": "97",
+      "shapes": [
+        {
+          "tag": "rect",
+          "attrs": {
+            "x": 1150.16,
+            "y": 864.45,
+            "width": 53.69,
+            "height": 70.72
+          }
+        }
+      ]
+    },
+    {
+      "number": "98",
+      "shapes": [
+        {
+          "tag": "rect",
+          "attrs": {
+            "x": 1150.16,
+            "y": 935.17,
+            "width": 53.69,
+            "height": 113.08
+          }
+        }
+      ]
+    },
+    {
+      "number": "99",
+      "shapes": [
+        {
+          "tag": "rect",
+          "attrs": {
+            "x": 1150.16,
+            "y": 1048.24,
+            "width": 53.69,
+            "height": 73.44
+          }
+        }
+      ]
+    },
+    {
+      "number": "100",
+      "shapes": [
+        {
+          "tag": "rect",
+          "attrs": {
+            "x": 1150.16,
+            "y": 1121.68,
+            "width": 53.69,
+            "height": 67.49
+          }
+        }
+      ]
+    },
+    {
+      "number": "101",
+      "shapes": [
+        {
+          "tag": "rect",
+          "attrs": {
+            "x": 1150.16,
+            "y": 1189.17,
+            "width": 53.69,
+            "height": 110.84
+          }
+        }
+      ]
+    },
+    {
+      "number": "102",
+      "shapes": [
+        {
+          "tag": "rect",
+          "attrs": {
+            "x": 1150.16,
+            "y": 1300.01,
+            "width": 53.69,
+            "height": 70.13
+          }
+        }
+      ]
+    }
+  ]
+}

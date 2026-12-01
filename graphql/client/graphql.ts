@@ -31,6 +31,20 @@ export type Scalars = {
   Upload: { input: unknown; output: unknown; }
 };
 
+export type AdminFloorPlan = {
+  applications: Array<AdminFloorPlanApplication>;
+  plan?: Maybe<FloorPlan>;
+};
+
+export type AdminFloorPlanApplication = {
+  accepted: Scalars['Boolean']['output'];
+  boothApproved: Scalars['Boolean']['output'];
+  boothNumber?: Maybe<Scalars['String']['output']>;
+  brandName: Scalars['String']['output'];
+  companyUid: Scalars['String']['output'];
+  logoUrl?: Maybe<Scalars['String']['output']>;
+};
+
 export type ApplicationCocktail = {
   createdAt: Scalars['DateTimeISO']['output'];
   name: Scalars['String']['output'];
@@ -676,6 +690,7 @@ export type CompanyApplication = {
   _count?: Maybe<CompanyApplicationCount>;
   approval?: Maybe<CompanyApplicationApproval>;
   booth?: Maybe<Scalars['String']['output']>;
+  boothNumber?: Maybe<Scalars['String']['output']>;
   cocktail?: Maybe<ApplicationCocktail>;
   contactPerson?: Maybe<CompanyApplicationContactPerson>;
   createdAt: Scalars['DateTimeISO']['output'];
@@ -821,6 +836,11 @@ export type CompanyApplicationForCompanyIdForSeasonIdCompoundUniqueInput = {
   forSeasonId: Scalars['Int']['input'];
 };
 
+export type CompanyApplicationForSeasonIdBoothNumberCompoundUniqueInput = {
+  boothNumber: Scalars['String']['input'];
+  forSeasonId: Scalars['Int']['input'];
+};
+
 export type CompanyApplicationListRelationFilter = {
   every?: InputMaybe<CompanyApplicationWhereInput>;
   none?: InputMaybe<CompanyApplicationWhereInput>;
@@ -851,6 +871,7 @@ export type CompanyApplicationOrderByWithRelationInput = {
 
 export enum CompanyApplicationScalarFieldEnum {
   Booth = 'booth',
+  BoothNumber = 'boothNumber',
   ContactPersonId = 'contactPersonId',
   CreatedAt = 'createdAt',
   FeedbackFormId = 'feedbackFormId',
@@ -895,6 +916,7 @@ export type CompanyApplicationWhereUniqueInput = {
   forCompany?: InputMaybe<CompanyRelationFilter>;
   forCompanyId_forSeasonId?: InputMaybe<CompanyApplicationForCompanyIdForSeasonIdCompoundUniqueInput>;
   forSeason?: InputMaybe<SeasonRelationFilter>;
+  forSeasonId_boothNumber?: InputMaybe<CompanyApplicationForSeasonIdBoothNumberCompoundUniqueInput>;
   fusion?: InputMaybe<ApplicationFusionNullableRelationFilter>;
   internships?: InputMaybe<ApplicationInternshipListRelationFilter>;
   panel?: InputMaybe<CompanyPanelNullableRelationFilter>;
@@ -1427,6 +1449,36 @@ export type FloatFilter = {
   notIn?: InputMaybe<Array<Scalars['Float']['input']>>;
 };
 
+export type FloorPlan = {
+  booths: Array<FloorPlanBooth>;
+  viewBox: Array<Scalars['Float']['output']>;
+};
+
+export type FloorPlanBooth = {
+  company?: Maybe<FloorPlanCompany>;
+  number: Scalars['String']['output'];
+  shapes: Array<FloorPlanShape>;
+};
+
+export type FloorPlanCompany = {
+  brandName: Scalars['String']['output'];
+  logoUrl?: Maybe<Scalars['String']['output']>;
+  uid: Scalars['String']['output'];
+};
+
+export type FloorPlanShape = {
+  attrs: FloorPlanShapeAttrs;
+  tag: Scalars['String']['output'];
+};
+
+export type FloorPlanShapeAttrs = {
+  height?: Maybe<Scalars['Float']['output']>;
+  points?: Maybe<Array<Array<Scalars['Float']['output']>>>;
+  width?: Maybe<Scalars['Float']['output']>;
+  x?: Maybe<Scalars['Float']['output']>;
+  y?: Maybe<Scalars['Float']['output']>;
+};
+
 export type FusionsCreateInput = {
   category: Scalars['String']['input'];
   descriptionEn: Scalars['String']['input'];
@@ -1623,6 +1675,13 @@ export type ImageWhereInput = {
   uploader?: InputMaybe<UserRelationFilter>;
 };
 
+export type ImportBoothNumbersResponse = {
+  applications?: Maybe<Array<AdminFloorPlanApplication>>;
+  errors: Array<Scalars['String']['output']>;
+  updated: Scalars['Int']['output'];
+  warnings: Array<Scalars['String']['output']>;
+};
+
 export type Industry = {
   _count?: Maybe<IndustryCount>;
   name: Scalars['String']['output'];
@@ -1772,6 +1831,7 @@ export type Mutation = {
   editGalleryImage?: Maybe<CreateGalleryImageResponse>;
   editNews?: Maybe<NewsCreateResponse>;
   gateGuardianScan?: Maybe<GateGuardianScanResponse>;
+  importBoothNumbers: ImportBoothNumbersResponse;
   linkUnmatchedInternship: ApplicationInternship;
   login: AuthResponse;
   logout: Scalars['Boolean']['output'];
@@ -1790,6 +1850,7 @@ export type Mutation = {
   scanUserQr?: Maybe<CompanyScanUserQrResponse>;
   scanUserQrRefine?: Maybe<CompanyScanUserQrResponse>;
   setCompanyAccountManagers?: Maybe<Array<CompanyAccountManager>>;
+  setCompanyApplicationBoothNumber: SetCompanyApplicationBoothNumberResponse;
   swapGalleryImageOrder: Scalars['Boolean']['output'];
   swapPartnerOrder: Scalars['Boolean']['output'];
   swapSponsorOrder: Scalars['Boolean']['output'];
@@ -2004,6 +2065,12 @@ export type MutationGateGuardianScanArgs = {
 };
 
 
+export type MutationImportBoothNumbersArgs = {
+  file: Scalars['Upload']['input'];
+  season: Scalars['String']['input'];
+};
+
+
 export type MutationLinkUnmatchedInternshipArgs = {
   input: LinkUnmatchedInternshipInput;
 };
@@ -2097,6 +2164,13 @@ export type MutationSetCompanyAccountManagersArgs = {
   company: Scalars['String']['input'];
   season: Scalars['String']['input'];
   users: Array<Scalars['String']['input']>;
+};
+
+
+export type MutationSetCompanyApplicationBoothNumberArgs = {
+  boothNumber?: InputMaybe<Scalars['String']['input']>;
+  company: Scalars['String']['input'];
+  season: Scalars['String']['input'];
 };
 
 
@@ -2592,6 +2666,7 @@ export type PressReleaseWithFilesCreateInput = {
 
 export type Query = {
   accountManagerUsers: Array<User>;
+  adminFloorPlan?: Maybe<AdminFloorPlan>;
   allGalleryImages: Array<GalleryImage>;
   allNews: Array<News>;
   allTranslationsFor: Array<Translation>;
@@ -2615,6 +2690,7 @@ export type Query = {
   currentSeason?: Maybe<Season>;
   eventLog: EventLogPaginationResult;
   findFirstTranslation?: Maybe<Translation>;
+  floorPlan?: Maybe<FloorPlan>;
   galleryImageItemByUid?: Maybe<GalleryImage>;
   galleryImages: Array<GalleryImage>;
   gateGuardianScanList?: Maybe<Array<GateGuardianLog>>;
@@ -2662,6 +2738,11 @@ export type Query = {
   userCompanyComponentRating?: Maybe<UserCompanyComponentRating>;
   userCompanyComponentRatings: Array<UserCompanyComponentRating>;
   users: Array<User>;
+};
+
+
+export type QueryAdminFloorPlanArgs = {
+  season: Scalars['String']['input'];
 };
 
 
@@ -3828,6 +3909,11 @@ export type Session = {
   userAgent: Scalars['String']['output'];
 };
 
+export type SetCompanyApplicationBoothNumberResponse = {
+  boothNumber?: Maybe<Scalars['String']['output']>;
+  errors?: Maybe<Array<FieldError>>;
+};
+
 export enum SortOrder {
   Asc = 'asc',
   Desc = 'desc'
@@ -4831,6 +4917,30 @@ export type LinkUnmatchedInternshipMutationVariables = Exact<{
 
 export type LinkUnmatchedInternshipMutation = { linkUnmatchedInternship: { uid: string, externalCompany?: string | null, position: string, workingPeriodStart: string | Date, workingPeriodEnd: string | Date, places?: number | null, signed?: boolean | null, description: string } };
 
+export type PageAdminSeasonFloorPlan_BaseQueryVariables = Exact<{
+  season: Scalars['String']['input'];
+}>;
+
+
+export type PageAdminSeasonFloorPlan_BaseQuery = { adminFloorPlan?: { plan?: { viewBox: Array<number>, booths: Array<{ number: string, shapes: Array<{ tag: string, attrs: { x?: number | null, y?: number | null, width?: number | null, height?: number | null, points?: Array<Array<number>> | null } }> }> } | null, applications: Array<{ companyUid: string, brandName: string, boothNumber?: string | null, accepted: boolean, boothApproved: boolean, logoUrl?: string | null }> } | null };
+
+export type PageAdminSeasonFloorPlan_SetBoothNumberMutationVariables = Exact<{
+  season: Scalars['String']['input'];
+  company: Scalars['String']['input'];
+  boothNumber?: InputMaybe<Scalars['String']['input']>;
+}>;
+
+
+export type PageAdminSeasonFloorPlan_SetBoothNumberMutation = { setCompanyApplicationBoothNumber: { boothNumber?: string | null, errors?: Array<{ field: string, message: string }> | null } };
+
+export type PageAdminSeasonFloorPlan_ImportBoothNumbersMutationVariables = Exact<{
+  season: Scalars['String']['input'];
+  file: Scalars['Upload']['input'];
+}>;
+
+
+export type PageAdminSeasonFloorPlan_ImportBoothNumbersMutation = { importBoothNumbers: { updated: number, errors: Array<string>, warnings: Array<string>, applications?: Array<{ companyUid: string, brandName: string, boothNumber?: string | null, accepted: boolean, boothApproved: boolean, logoUrl?: string | null }> | null } };
+
 export type PageAdminSeasonLiveVoteResults_DataQueryVariables = Exact<{
   seasonUid: Scalars['String']['input'];
 }>;
@@ -4943,6 +5053,11 @@ export type PageCompanyUidRate_DeleteMutationVariables = Exact<{
 
 
 export type PageCompanyUidRate_DeleteMutation = { deleteUserCompanyComponentRating: boolean };
+
+export type PageFloorPlan_BaseQueryVariables = Exact<{ [key: string]: never; }>;
+
+
+export type PageFloorPlan_BaseQuery = { floorPlan?: { viewBox: Array<number>, booths: Array<{ number: string, shapes: Array<{ tag: string, attrs: { x?: number | null, y?: number | null, width?: number | null, height?: number | null, points?: Array<Array<number>> | null } }>, company?: { uid: string, brandName: string, logoUrl?: string | null } | null }> } | null };
 
 export type PageGateGuardian_ScanMutationVariables = Exact<{
   userUid: Scalars['String']['input'];
@@ -5160,6 +5275,9 @@ export const PageAdminSummerInternshipsApi_DataDocument = {"kind":"Document","de
 export const PageAdminSummerInternshipsApi_AppsDocument = {"kind":"Document","definitions":[{"kind":"OperationDefinition","operation":"query","name":{"kind":"Name","value":"PageAdminSummerInternshipsApi_Apps"},"variableDefinitions":[{"kind":"VariableDefinition","variable":{"kind":"Variable","name":{"kind":"Name","value":"season"}},"type":{"kind":"NonNullType","type":{"kind":"NamedType","name":{"kind":"Name","value":"String"}}}}],"selectionSet":{"kind":"SelectionSet","selections":[{"kind":"Field","name":{"kind":"Name","value":"companyApplications"},"arguments":[{"kind":"Argument","name":{"kind":"Name","value":"season"},"value":{"kind":"Variable","name":{"kind":"Name","value":"season"}}}],"selectionSet":{"kind":"SelectionSet","selections":[{"kind":"Field","name":{"kind":"Name","value":"forCompany"},"selectionSet":{"kind":"SelectionSet","selections":[{"kind":"Field","name":{"kind":"Name","value":"uid"}},{"kind":"Field","name":{"kind":"Name","value":"brandName"}},{"kind":"Field","name":{"kind":"Name","value":"legalName"}}]}}]}}]}}]} as unknown as DocumentNode<PageAdminSummerInternshipsApi_AppsQuery, PageAdminSummerInternshipsApi_AppsQueryVariables>;
 export const SyncSummerInternshipsDocument = {"kind":"Document","definitions":[{"kind":"OperationDefinition","operation":"mutation","name":{"kind":"Name","value":"SyncSummerInternships"},"variableDefinitions":[{"kind":"VariableDefinition","variable":{"kind":"Variable","name":{"kind":"Name","value":"season"}},"type":{"kind":"NonNullType","type":{"kind":"NamedType","name":{"kind":"Name","value":"String"}}}}],"selectionSet":{"kind":"SelectionSet","selections":[{"kind":"Field","name":{"kind":"Name","value":"syncSummerInternships"},"arguments":[{"kind":"Argument","name":{"kind":"Name","value":"season"},"value":{"kind":"Variable","name":{"kind":"Name","value":"season"}}}],"selectionSet":{"kind":"SelectionSet","selections":[{"kind":"Field","name":{"kind":"Name","value":"createdCompanies"}},{"kind":"Field","name":{"kind":"Name","value":"updatedCompanies"}},{"kind":"Field","name":{"kind":"Name","value":"deletedCompanies"}},{"kind":"Field","name":{"kind":"Name","value":"unmatched"},"selectionSet":{"kind":"SelectionSet","selections":[{"kind":"Field","name":{"kind":"Name","value":"externalCompany"}},{"kind":"Field","name":{"kind":"Name","value":"position"}},{"kind":"Field","name":{"kind":"Name","value":"description"}},{"kind":"Field","name":{"kind":"Name","value":"workingPeriodStart"}},{"kind":"Field","name":{"kind":"Name","value":"workingPeriodEnd"}},{"kind":"Field","name":{"kind":"Name","value":"places"}},{"kind":"Field","name":{"kind":"Name","value":"signed"}}]}}]}}]}}]} as unknown as DocumentNode<SyncSummerInternshipsMutation, SyncSummerInternshipsMutationVariables>;
 export const LinkUnmatchedInternshipDocument = {"kind":"Document","definitions":[{"kind":"OperationDefinition","operation":"mutation","name":{"kind":"Name","value":"LinkUnmatchedInternship"},"variableDefinitions":[{"kind":"VariableDefinition","variable":{"kind":"Variable","name":{"kind":"Name","value":"input"}},"type":{"kind":"NonNullType","type":{"kind":"NamedType","name":{"kind":"Name","value":"LinkUnmatchedInternshipInput"}}}}],"selectionSet":{"kind":"SelectionSet","selections":[{"kind":"Field","name":{"kind":"Name","value":"linkUnmatchedInternship"},"arguments":[{"kind":"Argument","name":{"kind":"Name","value":"input"},"value":{"kind":"Variable","name":{"kind":"Name","value":"input"}}}],"selectionSet":{"kind":"SelectionSet","selections":[{"kind":"Field","name":{"kind":"Name","value":"uid"}},{"kind":"Field","name":{"kind":"Name","value":"externalCompany"}},{"kind":"Field","name":{"kind":"Name","value":"position"}},{"kind":"Field","name":{"kind":"Name","value":"workingPeriodStart"}},{"kind":"Field","name":{"kind":"Name","value":"workingPeriodEnd"}},{"kind":"Field","name":{"kind":"Name","value":"places"}},{"kind":"Field","name":{"kind":"Name","value":"signed"}},{"kind":"Field","name":{"kind":"Name","value":"description"}}]}}]}}]} as unknown as DocumentNode<LinkUnmatchedInternshipMutation, LinkUnmatchedInternshipMutationVariables>;
+export const PageAdminSeasonFloorPlan_BaseDocument = {"kind":"Document","definitions":[{"kind":"OperationDefinition","operation":"query","name":{"kind":"Name","value":"PageAdminSeasonFloorPlan_Base"},"variableDefinitions":[{"kind":"VariableDefinition","variable":{"kind":"Variable","name":{"kind":"Name","value":"season"}},"type":{"kind":"NonNullType","type":{"kind":"NamedType","name":{"kind":"Name","value":"String"}}}}],"selectionSet":{"kind":"SelectionSet","selections":[{"kind":"Field","name":{"kind":"Name","value":"adminFloorPlan"},"arguments":[{"kind":"Argument","name":{"kind":"Name","value":"season"},"value":{"kind":"Variable","name":{"kind":"Name","value":"season"}}}],"selectionSet":{"kind":"SelectionSet","selections":[{"kind":"Field","name":{"kind":"Name","value":"plan"},"selectionSet":{"kind":"SelectionSet","selections":[{"kind":"Field","name":{"kind":"Name","value":"viewBox"}},{"kind":"Field","name":{"kind":"Name","value":"booths"},"selectionSet":{"kind":"SelectionSet","selections":[{"kind":"Field","name":{"kind":"Name","value":"number"}},{"kind":"Field","name":{"kind":"Name","value":"shapes"},"selectionSet":{"kind":"SelectionSet","selections":[{"kind":"Field","name":{"kind":"Name","value":"tag"}},{"kind":"Field","name":{"kind":"Name","value":"attrs"},"selectionSet":{"kind":"SelectionSet","selections":[{"kind":"Field","name":{"kind":"Name","value":"x"}},{"kind":"Field","name":{"kind":"Name","value":"y"}},{"kind":"Field","name":{"kind":"Name","value":"width"}},{"kind":"Field","name":{"kind":"Name","value":"height"}},{"kind":"Field","name":{"kind":"Name","value":"points"}}]}}]}}]}}]}},{"kind":"Field","name":{"kind":"Name","value":"applications"},"selectionSet":{"kind":"SelectionSet","selections":[{"kind":"Field","name":{"kind":"Name","value":"companyUid"}},{"kind":"Field","name":{"kind":"Name","value":"brandName"}},{"kind":"Field","name":{"kind":"Name","value":"boothNumber"}},{"kind":"Field","name":{"kind":"Name","value":"accepted"}},{"kind":"Field","name":{"kind":"Name","value":"boothApproved"}},{"kind":"Field","name":{"kind":"Name","value":"logoUrl"}}]}}]}}]}}]} as unknown as DocumentNode<PageAdminSeasonFloorPlan_BaseQuery, PageAdminSeasonFloorPlan_BaseQueryVariables>;
+export const PageAdminSeasonFloorPlan_SetBoothNumberDocument = {"kind":"Document","definitions":[{"kind":"OperationDefinition","operation":"mutation","name":{"kind":"Name","value":"PageAdminSeasonFloorPlan_SetBoothNumber"},"variableDefinitions":[{"kind":"VariableDefinition","variable":{"kind":"Variable","name":{"kind":"Name","value":"season"}},"type":{"kind":"NonNullType","type":{"kind":"NamedType","name":{"kind":"Name","value":"String"}}}},{"kind":"VariableDefinition","variable":{"kind":"Variable","name":{"kind":"Name","value":"company"}},"type":{"kind":"NonNullType","type":{"kind":"NamedType","name":{"kind":"Name","value":"String"}}}},{"kind":"VariableDefinition","variable":{"kind":"Variable","name":{"kind":"Name","value":"boothNumber"}},"type":{"kind":"NamedType","name":{"kind":"Name","value":"String"}}}],"selectionSet":{"kind":"SelectionSet","selections":[{"kind":"Field","name":{"kind":"Name","value":"setCompanyApplicationBoothNumber"},"arguments":[{"kind":"Argument","name":{"kind":"Name","value":"season"},"value":{"kind":"Variable","name":{"kind":"Name","value":"season"}}},{"kind":"Argument","name":{"kind":"Name","value":"company"},"value":{"kind":"Variable","name":{"kind":"Name","value":"company"}}},{"kind":"Argument","name":{"kind":"Name","value":"boothNumber"},"value":{"kind":"Variable","name":{"kind":"Name","value":"boothNumber"}}}],"selectionSet":{"kind":"SelectionSet","selections":[{"kind":"Field","name":{"kind":"Name","value":"boothNumber"}},{"kind":"Field","name":{"kind":"Name","value":"errors"},"selectionSet":{"kind":"SelectionSet","selections":[{"kind":"Field","name":{"kind":"Name","value":"field"}},{"kind":"Field","name":{"kind":"Name","value":"message"}}]}}]}}]}}]} as unknown as DocumentNode<PageAdminSeasonFloorPlan_SetBoothNumberMutation, PageAdminSeasonFloorPlan_SetBoothNumberMutationVariables>;
+export const PageAdminSeasonFloorPlan_ImportBoothNumbersDocument = {"kind":"Document","definitions":[{"kind":"OperationDefinition","operation":"mutation","name":{"kind":"Name","value":"PageAdminSeasonFloorPlan_ImportBoothNumbers"},"variableDefinitions":[{"kind":"VariableDefinition","variable":{"kind":"Variable","name":{"kind":"Name","value":"season"}},"type":{"kind":"NonNullType","type":{"kind":"NamedType","name":{"kind":"Name","value":"String"}}}},{"kind":"VariableDefinition","variable":{"kind":"Variable","name":{"kind":"Name","value":"file"}},"type":{"kind":"NonNullType","type":{"kind":"NamedType","name":{"kind":"Name","value":"Upload"}}}}],"selectionSet":{"kind":"SelectionSet","selections":[{"kind":"Field","name":{"kind":"Name","value":"importBoothNumbers"},"arguments":[{"kind":"Argument","name":{"kind":"Name","value":"season"},"value":{"kind":"Variable","name":{"kind":"Name","value":"season"}}},{"kind":"Argument","name":{"kind":"Name","value":"file"},"value":{"kind":"Variable","name":{"kind":"Name","value":"file"}}}],"selectionSet":{"kind":"SelectionSet","selections":[{"kind":"Field","name":{"kind":"Name","value":"updated"}},{"kind":"Field","name":{"kind":"Name","value":"errors"}},{"kind":"Field","name":{"kind":"Name","value":"warnings"}},{"kind":"Field","name":{"kind":"Name","value":"applications"},"selectionSet":{"kind":"SelectionSet","selections":[{"kind":"Field","name":{"kind":"Name","value":"companyUid"}},{"kind":"Field","name":{"kind":"Name","value":"brandName"}},{"kind":"Field","name":{"kind":"Name","value":"boothNumber"}},{"kind":"Field","name":{"kind":"Name","value":"accepted"}},{"kind":"Field","name":{"kind":"Name","value":"boothApproved"}},{"kind":"Field","name":{"kind":"Name","value":"logoUrl"}}]}}]}}]}}]} as unknown as DocumentNode<PageAdminSeasonFloorPlan_ImportBoothNumbersMutation, PageAdminSeasonFloorPlan_ImportBoothNumbersMutationVariables>;
 export const PageAdminSeasonLiveVoteResults_DataDocument = {"kind":"Document","definitions":[{"kind":"OperationDefinition","operation":"query","name":{"kind":"Name","value":"PageAdminSeasonLiveVoteResults_Data"},"variableDefinitions":[{"kind":"VariableDefinition","variable":{"kind":"Variable","name":{"kind":"Name","value":"seasonUid"}},"type":{"kind":"NonNullType","type":{"kind":"NamedType","name":{"kind":"Name","value":"String"}}}}],"selectionSet":{"kind":"SelectionSet","selections":[{"kind":"Field","name":{"kind":"Name","value":"liveVoteResults"},"arguments":[{"kind":"Argument","name":{"kind":"Name","value":"seasonUid"},"value":{"kind":"Variable","name":{"kind":"Name","value":"seasonUid"}}}],"selectionSet":{"kind":"SelectionSet","selections":[{"kind":"Field","name":{"kind":"Name","value":"option"}},{"kind":"Field","name":{"kind":"Name","value":"voteCount"}}]}},{"kind":"Field","name":{"kind":"Name","value":"liveVoteComments"},"arguments":[{"kind":"Argument","name":{"kind":"Name","value":"seasonUid"},"value":{"kind":"Variable","name":{"kind":"Name","value":"seasonUid"}}}],"selectionSet":{"kind":"SelectionSet","selections":[{"kind":"Field","name":{"kind":"Name","value":"id"}},{"kind":"Field","name":{"kind":"Name","value":"comment"}},{"kind":"Field","name":{"kind":"Name","value":"createdAt"}},{"kind":"Field","name":{"kind":"Name","value":"forUser"},"selectionSet":{"kind":"SelectionSet","selections":[{"kind":"Field","name":{"kind":"Name","value":"name"}}]}}]}}]}}]} as unknown as DocumentNode<PageAdminSeasonLiveVoteResults_DataQuery, PageAdminSeasonLiveVoteResults_DataQueryVariables>;
 export const PageAdminSeasonLiveVoteResults_DeleteCommentDocument = {"kind":"Document","definitions":[{"kind":"OperationDefinition","operation":"mutation","name":{"kind":"Name","value":"PageAdminSeasonLiveVoteResults_DeleteComment"},"variableDefinitions":[{"kind":"VariableDefinition","variable":{"kind":"Variable","name":{"kind":"Name","value":"commentId"}},"type":{"kind":"NonNullType","type":{"kind":"NamedType","name":{"kind":"Name","value":"Int"}}}}],"selectionSet":{"kind":"SelectionSet","selections":[{"kind":"Field","name":{"kind":"Name","value":"deleteLiveVoteComment"},"arguments":[{"kind":"Argument","name":{"kind":"Name","value":"commentId"},"value":{"kind":"Variable","name":{"kind":"Name","value":"commentId"}}}]}]}}]} as unknown as DocumentNode<PageAdminSeasonLiveVoteResults_DeleteCommentMutation, PageAdminSeasonLiveVoteResults_DeleteCommentMutationVariables>;
 export const QuestCompaniesWithStatsForAdminDocument = {"kind":"Document","definitions":[{"kind":"OperationDefinition","operation":"query","name":{"kind":"Name","value":"QuestCompaniesWithStatsForAdmin"},"variableDefinitions":[{"kind":"VariableDefinition","variable":{"kind":"Variable","name":{"kind":"Name","value":"seasonUid"}},"type":{"kind":"NonNullType","type":{"kind":"NamedType","name":{"kind":"Name","value":"String"}}}}],"selectionSet":{"kind":"SelectionSet","selections":[{"kind":"Field","name":{"kind":"Name","value":"questCompaniesWithStats"},"arguments":[{"kind":"Argument","name":{"kind":"Name","value":"seasonUid"},"value":{"kind":"Variable","name":{"kind":"Name","value":"seasonUid"}}}],"selectionSet":{"kind":"SelectionSet","selections":[{"kind":"Field","name":{"kind":"Name","value":"company"},"selectionSet":{"kind":"SelectionSet","selections":[{"kind":"Field","name":{"kind":"Name","value":"uid"}},{"kind":"Field","name":{"kind":"Name","value":"brandName"}}]}},{"kind":"Field","name":{"kind":"Name","value":"applicantCount"}}]}}]}}]} as unknown as DocumentNode<QuestCompaniesWithStatsForAdminQuery, QuestCompaniesWithStatsForAdminQueryVariables>;
@@ -5175,6 +5293,7 @@ export const PageCalendarEventOtherContentDataDocument = {"kind":"Document","def
 export const PageCompanyUidRate_DataDocument = {"kind":"Document","definitions":[{"kind":"OperationDefinition","operation":"query","name":{"kind":"Name","value":"PageCompanyUidRate_Data"},"variableDefinitions":[{"kind":"VariableDefinition","variable":{"kind":"Variable","name":{"kind":"Name","value":"seasonUid"}},"type":{"kind":"NonNullType","type":{"kind":"NamedType","name":{"kind":"Name","value":"String"}}}},{"kind":"VariableDefinition","variable":{"kind":"Variable","name":{"kind":"Name","value":"companyUid"}},"type":{"kind":"NonNullType","type":{"kind":"NamedType","name":{"kind":"Name","value":"String"}}}},{"kind":"VariableDefinition","variable":{"kind":"Variable","name":{"kind":"Name","value":"component"}},"type":{"kind":"NonNullType","type":{"kind":"NamedType","name":{"kind":"Name","value":"String"}}}}],"selectionSet":{"kind":"SelectionSet","selections":[{"kind":"Field","name":{"kind":"Name","value":"userCompanyComponentRating"},"arguments":[{"kind":"Argument","name":{"kind":"Name","value":"seasonUid"},"value":{"kind":"Variable","name":{"kind":"Name","value":"seasonUid"}}},{"kind":"Argument","name":{"kind":"Name","value":"companyUid"},"value":{"kind":"Variable","name":{"kind":"Name","value":"companyUid"}}},{"kind":"Argument","name":{"kind":"Name","value":"component"},"value":{"kind":"Variable","name":{"kind":"Name","value":"component"}}}],"selectionSet":{"kind":"SelectionSet","selections":[{"kind":"Field","name":{"kind":"Name","value":"rating"}},{"kind":"Field","name":{"kind":"Name","value":"comment"}}]}},{"kind":"Field","name":{"kind":"Name","value":"currentSeason"},"selectionSet":{"kind":"SelectionSet","selections":[{"kind":"Field","name":{"kind":"Name","value":"eventFrom"}},{"kind":"Field","name":{"kind":"Name","value":"eventUntil"}}]}}]}}]} as unknown as DocumentNode<PageCompanyUidRate_DataQuery, PageCompanyUidRate_DataQueryVariables>;
 export const PageCompanyUidRate_UpsertDocument = {"kind":"Document","definitions":[{"kind":"OperationDefinition","operation":"mutation","name":{"kind":"Name","value":"PageCompanyUidRate_Upsert"},"variableDefinitions":[{"kind":"VariableDefinition","variable":{"kind":"Variable","name":{"kind":"Name","value":"seasonUid"}},"type":{"kind":"NonNullType","type":{"kind":"NamedType","name":{"kind":"Name","value":"String"}}}},{"kind":"VariableDefinition","variable":{"kind":"Variable","name":{"kind":"Name","value":"companyUid"}},"type":{"kind":"NonNullType","type":{"kind":"NamedType","name":{"kind":"Name","value":"String"}}}},{"kind":"VariableDefinition","variable":{"kind":"Variable","name":{"kind":"Name","value":"component"}},"type":{"kind":"NonNullType","type":{"kind":"NamedType","name":{"kind":"Name","value":"String"}}}},{"kind":"VariableDefinition","variable":{"kind":"Variable","name":{"kind":"Name","value":"rating"}},"type":{"kind":"NonNullType","type":{"kind":"NamedType","name":{"kind":"Name","value":"Int"}}}},{"kind":"VariableDefinition","variable":{"kind":"Variable","name":{"kind":"Name","value":"comment"}},"type":{"kind":"NamedType","name":{"kind":"Name","value":"String"}}}],"selectionSet":{"kind":"SelectionSet","selections":[{"kind":"Field","name":{"kind":"Name","value":"upsertUserCompanyComponentRating"},"arguments":[{"kind":"Argument","name":{"kind":"Name","value":"seasonUid"},"value":{"kind":"Variable","name":{"kind":"Name","value":"seasonUid"}}},{"kind":"Argument","name":{"kind":"Name","value":"companyUid"},"value":{"kind":"Variable","name":{"kind":"Name","value":"companyUid"}}},{"kind":"Argument","name":{"kind":"Name","value":"component"},"value":{"kind":"Variable","name":{"kind":"Name","value":"component"}}},{"kind":"Argument","name":{"kind":"Name","value":"rating"},"value":{"kind":"Variable","name":{"kind":"Name","value":"rating"}}},{"kind":"Argument","name":{"kind":"Name","value":"comment"},"value":{"kind":"Variable","name":{"kind":"Name","value":"comment"}}}],"selectionSet":{"kind":"SelectionSet","selections":[{"kind":"Field","name":{"kind":"Name","value":"rating"}},{"kind":"Field","name":{"kind":"Name","value":"comment"}}]}}]}}]} as unknown as DocumentNode<PageCompanyUidRate_UpsertMutation, PageCompanyUidRate_UpsertMutationVariables>;
 export const PageCompanyUidRate_DeleteDocument = {"kind":"Document","definitions":[{"kind":"OperationDefinition","operation":"mutation","name":{"kind":"Name","value":"PageCompanyUidRate_Delete"},"variableDefinitions":[{"kind":"VariableDefinition","variable":{"kind":"Variable","name":{"kind":"Name","value":"seasonUid"}},"type":{"kind":"NonNullType","type":{"kind":"NamedType","name":{"kind":"Name","value":"String"}}}},{"kind":"VariableDefinition","variable":{"kind":"Variable","name":{"kind":"Name","value":"companyUid"}},"type":{"kind":"NonNullType","type":{"kind":"NamedType","name":{"kind":"Name","value":"String"}}}},{"kind":"VariableDefinition","variable":{"kind":"Variable","name":{"kind":"Name","value":"component"}},"type":{"kind":"NonNullType","type":{"kind":"NamedType","name":{"kind":"Name","value":"String"}}}}],"selectionSet":{"kind":"SelectionSet","selections":[{"kind":"Field","name":{"kind":"Name","value":"deleteUserCompanyComponentRating"},"arguments":[{"kind":"Argument","name":{"kind":"Name","value":"seasonUid"},"value":{"kind":"Variable","name":{"kind":"Name","value":"seasonUid"}}},{"kind":"Argument","name":{"kind":"Name","value":"companyUid"},"value":{"kind":"Variable","name":{"kind":"Name","value":"companyUid"}}},{"kind":"Argument","name":{"kind":"Name","value":"component"},"value":{"kind":"Variable","name":{"kind":"Name","value":"component"}}}]}]}}]} as unknown as DocumentNode<PageCompanyUidRate_DeleteMutation, PageCompanyUidRate_DeleteMutationVariables>;
+export const PageFloorPlan_BaseDocument = {"kind":"Document","definitions":[{"kind":"OperationDefinition","operation":"query","name":{"kind":"Name","value":"PageFloorPlan_Base"},"selectionSet":{"kind":"SelectionSet","selections":[{"kind":"Field","name":{"kind":"Name","value":"floorPlan"},"selectionSet":{"kind":"SelectionSet","selections":[{"kind":"Field","name":{"kind":"Name","value":"viewBox"}},{"kind":"Field","name":{"kind":"Name","value":"booths"},"selectionSet":{"kind":"SelectionSet","selections":[{"kind":"Field","name":{"kind":"Name","value":"number"}},{"kind":"Field","name":{"kind":"Name","value":"shapes"},"selectionSet":{"kind":"SelectionSet","selections":[{"kind":"Field","name":{"kind":"Name","value":"tag"}},{"kind":"Field","name":{"kind":"Name","value":"attrs"},"selectionSet":{"kind":"SelectionSet","selections":[{"kind":"Field","name":{"kind":"Name","value":"x"}},{"kind":"Field","name":{"kind":"Name","value":"y"}},{"kind":"Field","name":{"kind":"Name","value":"width"}},{"kind":"Field","name":{"kind":"Name","value":"height"}},{"kind":"Field","name":{"kind":"Name","value":"points"}}]}}]}},{"kind":"Field","name":{"kind":"Name","value":"company"},"selectionSet":{"kind":"SelectionSet","selections":[{"kind":"Field","name":{"kind":"Name","value":"uid"}},{"kind":"Field","name":{"kind":"Name","value":"brandName"}},{"kind":"Field","name":{"kind":"Name","value":"logoUrl"}}]}}]}}]}}]}}]} as unknown as DocumentNode<PageFloorPlan_BaseQuery, PageFloorPlan_BaseQueryVariables>;
 export const PageGateGuardian_ScanDocument = {"kind":"Document","definitions":[{"kind":"OperationDefinition","operation":"mutation","name":{"kind":"Name","value":"PageGateGuardian_Scan"},"variableDefinitions":[{"kind":"VariableDefinition","variable":{"kind":"Variable","name":{"kind":"Name","value":"userUid"}},"type":{"kind":"NonNullType","type":{"kind":"NamedType","name":{"kind":"Name","value":"String"}}}},{"kind":"VariableDefinition","variable":{"kind":"Variable","name":{"kind":"Name","value":"eventUid"}},"type":{"kind":"NonNullType","type":{"kind":"NamedType","name":{"kind":"Name","value":"String"}}}},{"kind":"VariableDefinition","variable":{"kind":"Variable","name":{"kind":"Name","value":"eventType"}},"type":{"kind":"NonNullType","type":{"kind":"NamedType","name":{"kind":"Name","value":"String"}}}}],"selectionSet":{"kind":"SelectionSet","selections":[{"kind":"Field","name":{"kind":"Name","value":"gateGuardianScan"},"arguments":[{"kind":"Argument","name":{"kind":"Name","value":"userUid"},"value":{"kind":"Variable","name":{"kind":"Name","value":"userUid"}}},{"kind":"Argument","name":{"kind":"Name","value":"eventUid"},"value":{"kind":"Variable","name":{"kind":"Name","value":"eventUid"}}},{"kind":"Argument","name":{"kind":"Name","value":"eventType"},"value":{"kind":"Variable","name":{"kind":"Name","value":"eventType"}}}],"selectionSet":{"kind":"SelectionSet","selections":[{"kind":"Field","name":{"kind":"Name","value":"user"},"selectionSet":{"kind":"SelectionSet","selections":[{"kind":"Field","name":{"kind":"Name","value":"name"}},{"kind":"Field","name":{"kind":"Name","value":"phone"}}]}},{"kind":"Field","name":{"kind":"Name","value":"hasReservation"}},{"kind":"Field","name":{"kind":"Name","value":"alreadyScanned"}},{"kind":"Field","name":{"kind":"Name","value":"error"}}]}}]}}]} as unknown as DocumentNode<PageGateGuardian_ScanMutation, PageGateGuardian_ScanMutationVariables>;
 export const PageGateGuardian_EventListDocument = {"kind":"Document","definitions":[{"kind":"OperationDefinition","operation":"query","name":{"kind":"Name","value":"PageGateGuardian_EventList"},"selectionSet":{"kind":"SelectionSet","selections":[{"kind":"Field","name":{"kind":"Name","value":"calendar"},"selectionSet":{"kind":"SelectionSet","selections":[{"kind":"Field","name":{"kind":"Name","value":"uid"}},{"kind":"Field","name":{"kind":"Name","value":"title"}},{"kind":"Field","name":{"kind":"Name","value":"text"}},{"kind":"Field","name":{"kind":"Name","value":"type"}}]}}]}}]} as unknown as DocumentNode<PageGateGuardian_EventListQuery, PageGateGuardian_EventListQueryVariables>;
 export const PageLiveVoteSeason_DataDocument = {"kind":"Document","definitions":[{"kind":"OperationDefinition","operation":"query","name":{"kind":"Name","value":"PageLiveVoteSeason_Data"},"variableDefinitions":[{"kind":"VariableDefinition","variable":{"kind":"Variable","name":{"kind":"Name","value":"uid"}},"type":{"kind":"NonNullType","type":{"kind":"NamedType","name":{"kind":"Name","value":"String"}}}}],"selectionSet":{"kind":"SelectionSet","selections":[{"kind":"Field","name":{"kind":"Name","value":"season"},"arguments":[{"kind":"Argument","name":{"kind":"Name","value":"uid"},"value":{"kind":"Variable","name":{"kind":"Name","value":"uid"}}}],"selectionSet":{"kind":"SelectionSet","selections":[{"kind":"Field","name":{"kind":"Name","value":"uid"}},{"kind":"Field","name":{"kind":"Name","value":"name"}},{"kind":"Field","name":{"kind":"Name","value":"startsAt"}},{"kind":"Field","name":{"kind":"Name","value":"endsAt"}},{"kind":"Field","name":{"kind":"Name","value":"applicationsFrom"}},{"kind":"Field","name":{"kind":"Name","value":"applicationsUntil"}},{"kind":"Field","name":{"kind":"Name","value":"applicationsEditableFrom"}},{"kind":"Field","name":{"kind":"Name","value":"applicationsEditableUntil"}},{"kind":"Field","name":{"kind":"Name","value":"showParticipantsFrom"}},{"kind":"Field","name":{"kind":"Name","value":"showParticipantsUntil"}},{"kind":"Field","name":{"kind":"Name","value":"showPartnersFrom"}},{"kind":"Field","name":{"kind":"Name","value":"showPartnersUntil"}},{"kind":"Field","name":{"kind":"Name","value":"showSponsorsFrom"}},{"kind":"Field","name":{"kind":"Name","value":"showSponsorsUntil"}},{"kind":"Field","name":{"kind":"Name","value":"eventFrom"}},{"kind":"Field","name":{"kind":"Name","value":"eventUntil"}},{"kind":"Field","name":{"kind":"Name","value":"feedbackFrom"}},{"kind":"Field","name":{"kind":"Name","value":"feedbackUntil"}},{"kind":"Field","name":{"kind":"Name","value":"scheduleFrom"}},{"kind":"Field","name":{"kind":"Name","value":"scheduleUntil"}}]}}]}}]} as unknown as DocumentNode<PageLiveVoteSeason_DataQuery, PageLiveVoteSeason_DataQueryVariables>;

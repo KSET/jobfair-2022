@@ -159,7 +159,7 @@ const logoUrlFor = (ctx: Context, imageUid: string | null | undefined) => {
 
   const base = process.env.BASE_URL || `${ ctx.req.get("host") || "" }/api`;
 
-  return `${ base }/i/${ imageUid }/thumb`;
+  return `${ base }/i/${ imageUid }/full`;
 };
 
 const toGraphQLPlan = (

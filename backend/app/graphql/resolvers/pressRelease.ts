@@ -51,6 +51,9 @@ import {
   toSelect,
   transformSelectFor,
 } from "../helpers/resolver";
+import {
+  captureError,
+} from "../../services/error-service";
 
 @Resolver((_of) => PressRelease)
 export class PressReleaseFieldResolver {
@@ -358,5 +361,92 @@ export class PressReleaseResolver {
     return {
       entity: release,
     };
+  }
+
+  @Mutation(() => Boolean, { nullable: true })
+  async deletePressRelease(
+    @Ctx() ctx: Context,
+      @Arg("uid") uid: string,
+  ): Promise<boolean | null> {
+    const { user } = ctx;
+
+    if (!user) {
+      return null;
+    }
+
+    if (!hasAtLeastRole(Role.PR, user)) {
+      return null;
+    }
+
+    const ret = await ctx.prisma.$transaction(async (prisma) => {
+      const release = await prisma.pressRelease.findUnique({
+        where: {
+          uid,
+        },
+        select: {
+          file: {
+            select: {
+              id: true,
+              minioKey: true,
+            },
+          },
+        },
+      });
+
+      if (!release) {
+        return null;
+      }
+
+      const { count } = await prisma.pressRelease.deleteMany({
+        where: {
+          uid,
+        },
+      });
+
+      if (0 === count) {
+        return null;
+      }
+
+      await prisma.file.deleteMany({
+        where: {
+          id: release.file.id,
+        },
+      });
+
+      return release.file.minioKey;
+    })
+      .then((minioKey) => ({ success: true as const, minioKey }))
+      .catch((err: Error) => ({ success: false as const, err }));
+
+    if (!ret.success) {
+      captureError(ret.err);
+
+      return false;
+    }
+
+    if (!ret.minioKey) {
+      return true;
+    }
+
+    const { minioKey } = ret;
+
+    const fileDeleted = await FileService.deleteFile(minioKey, user);
+
+    if (!fileDeleted) {
+      captureError(
+        new Error("Press release deleted but its MinIO object could not be removed"),
+        {
+          extra: {
+            uid,
+            minioKey,
+          },
+        },
+      );
+      void EventsService.logEvent("press-release:delete:orphaned-file", user.id, { uid, minioKey });
+    }
+
+    void EventsService.logEvent("press-release:delete", user.id, { uid, minioKey });
+
+    return true;
   }
 }

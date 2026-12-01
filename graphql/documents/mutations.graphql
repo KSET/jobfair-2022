@@ -224,6 +224,10 @@ mutation UpdatePressRelease($uid: String!, $info: PressReleaseWithFilesCreateInp
     }
 }
 
+mutation DeletePressRelease($uid: String!) {
+    deletePressRelease(uid: $uid)
+}
+
 mutation EditApprovedCompanyApplication($info: CompanyApplicationApprovedEditInput!) {
     editApprovedCompanyApplication(info: $info) {
         entity {

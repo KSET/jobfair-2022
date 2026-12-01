@@ -20,6 +20,14 @@
             <nuxt-link :to="{ name: 'admin-season-season-press-releases-uid-edit', params: { uid: pressRelease.uid } }">
               Edit
             </nuxt-link>
+            <button
+              :class="$style.deleteButton"
+              :disabled="isLoading"
+              type="button"
+              @click="handleDelete(pressRelease)"
+            >
+              Delete
+            </button>
           </div>
         </li>
         <li>
@@ -36,10 +44,15 @@
   import {
     defineComponent,
     computed,
+    ref,
     useTitle,
     useQuery,
+    useMutation,
   } from "#imports";
   import {
+    DeletePressRelease,
+    type IDeletePressReleaseMutation,
+    type IDeletePressReleaseMutationVariables,
     type IPressReleasesQuery,
     type IPressReleasesQueryVariables,
     PressReleases,
@@ -72,24 +85,51 @@
       const title = computed(() => `Admin - ${ seasonsStore.season?.name ?? "" } - ${ translationStore.capitalizedTranslation("press.header") }`);
       useTitle(title, false);
 
-      const pressReleases = await useQuery<IPressReleasesQuery, IPressReleasesQueryVariables>({
-        query: PressReleases,
-        variables: {
-          season: seasonsStore.season!.uid!,
-        },
-      })().then((res) =>
-        res
-          ?.data
-          ?.pressReleases
-          .map((x) => ({
-            ...x,
-            published: new Date(x.published as string),
-          }))
-      ,
-      );
+      const fetchReleases =
+        () =>
+          useQuery<IPressReleasesQuery, IPressReleasesQueryVariables>({
+            query: PressReleases,
+            variables: {
+              season: seasonsStore.season!.uid!,
+            },
+          })().then((res) =>
+            res
+              ?.data
+              ?.pressReleases
+              .map((x) => ({
+                ...x,
+                published: new Date(x.published as string),
+              }))
+            ?? []
+          ,
+          )
+      ;
+
+      const pressReleases = ref(await fetchReleases());
+      const isLoading = ref(false);
 
       return {
         pressReleases,
+        isLoading,
+        async handleDelete(pressRelease: { uid: string, title: string, }) {
+          if (!window.confirm(`Delete "${ pressRelease.title }"?`)) {
+            return;
+          }
+
+          isLoading.value = true;
+
+          const resp = await useMutation<IDeletePressReleaseMutation, IDeletePressReleaseMutationVariables>(DeletePressRelease)({
+            uid: pressRelease.uid,
+          }).then((res) => res?.data?.deletePressRelease ?? false);
+
+          if (!resp) {
+            alert("Failed to delete press release.");
+          }
+
+          pressReleases.value = await fetchReleases();
+
+          isLoading.value = false;
+        },
         formatDate: (date: Date) => `${ date.getDate() }. ${ date.getMonth() + 1 }. ${ date.getFullYear() }.`,
         seasonName: computed(() => seasonsStore.season!.name),
       };
@@ -98,11 +138,27 @@
 </script>
 
 <style lang="scss" module>
+  @import "assets/styles/include";
+
   .container {
 
     .item {
       display: flex;
       gap: .5em;
+    }
+
+    .deleteButton {
+      padding: 0;
+      cursor: pointer;
+      color: $fer-error;
+      border: none;
+      background: none;
+      font: inherit;
+
+      &:disabled {
+        cursor: wait;
+        opacity: .5;
+      }
     }
   }
 </style>

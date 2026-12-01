@@ -1625,6 +1625,7 @@ type Mutation {
   deleteNews(uid: String!): Boolean
   deleteOtherContent(uid: String!): Boolean!
   deletePartner(partner: String!): Boolean!
+  deletePressRelease(uid: String!): Boolean
   deleteResume: Boolean!
   deleteSeason(uid: String!): Season
   deleteSponsor(sponsor: String!): Boolean!

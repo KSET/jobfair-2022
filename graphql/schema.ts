@@ -1825,6 +1825,7 @@ export type IMutation = {
   deleteNews?: Maybe<Scalars['Boolean']['output']>;
   deleteOtherContent: Scalars['Boolean']['output'];
   deletePartner: Scalars['Boolean']['output'];
+  deletePressRelease?: Maybe<Scalars['Boolean']['output']>;
   deleteResume: Scalars['Boolean']['output'];
   deleteSeason?: Maybe<ISeason>;
   deleteSponsor: Scalars['Boolean']['output'];
@@ -2023,6 +2024,11 @@ export type IMutationDeleteOtherContentArgs = {
 
 export type IMutationDeletePartnerArgs = {
   partner: Scalars['String']['input'];
+};
+
+
+export type IMutationDeletePressReleaseArgs = {
+  uid: Scalars['String']['input'];
 };
 
 
@@ -4710,6 +4716,16 @@ export type IUpdatePressReleaseMutationVariables = Exact<{
 
 
 export type IUpdatePressReleaseMutation = IUpdatePressReleaseMutation_Mutation;
+
+export type IDeletePressReleaseMutation_Mutation = { deletePressRelease?: boolean | null };
+
+
+export type IDeletePressReleaseMutationVariables = Exact<{
+  uid: Scalars['String']['input'];
+}>;
+
+
+export type IDeletePressReleaseMutation = IDeletePressReleaseMutation_Mutation;
 
 export type IEditApprovedCompanyApplicationMutation_editApprovedCompanyApplication_EditApprovedCompanyApplicationResponse_entity_CompanyApplication_talk_ApplicationTalk = { uid: string };
 
@@ -7733,6 +7749,7 @@ export type IMutationResolvers<ContextType = any, ParentType extends IResolversP
   deleteNews?: Resolver<Maybe<IResolversTypes['Boolean']>, ParentType, ContextType, RequireFields<IMutationDeleteNewsArgs, 'uid'>>;
   deleteOtherContent?: Resolver<IResolversTypes['Boolean'], ParentType, ContextType, RequireFields<IMutationDeleteOtherContentArgs, 'uid'>>;
   deletePartner?: Resolver<IResolversTypes['Boolean'], ParentType, ContextType, RequireFields<IMutationDeletePartnerArgs, 'partner'>>;
+  deletePressRelease?: Resolver<Maybe<IResolversTypes['Boolean']>, ParentType, ContextType, RequireFields<IMutationDeletePressReleaseArgs, 'uid'>>;
   deleteResume?: Resolver<IResolversTypes['Boolean'], ParentType, ContextType>;
   deleteSeason?: Resolver<Maybe<IResolversTypes['Season']>, ParentType, ContextType, RequireFields<IMutationDeleteSeasonArgs, 'uid'>>;
   deleteSponsor?: Resolver<IResolversTypes['Boolean'], ParentType, ContextType, RequireFields<IMutationDeleteSponsorArgs, 'sponsor'>>;
@@ -8975,6 +8992,11 @@ export const UpdatePressRelease = gql`
       message
     }
   }
+}
+    `;
+export const DeletePressRelease = gql`
+    mutation DeletePressRelease($uid: String!) {
+  deletePressRelease(uid: $uid)
 }
     `;
 export const EditApprovedCompanyApplication = gql`

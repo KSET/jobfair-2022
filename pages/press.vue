@@ -185,24 +185,28 @@
       const seasonsStore = useSeasonsStore();
 
 
-      const { data: pressReleasesResp } = useAsyncData("pressReleases", async () => {
-        const result = await useQuery<IPressReleasesQuery, IPressReleasesQueryVariables>({
-          query: PressReleases,
-          variables: {
-            season: seasonsStore.currentSeason?.uid,
-          },
-        })();
+      const [
+        { data: pressReleasesResp },
+        { data: galleryImagesResp },
+      ] = await Promise.all([
+        useAsyncData("pressReleases", async () => {
+          const result = await useQuery<IPressReleasesQuery, IPressReleasesQueryVariables>({
+            query: PressReleases,
+            variables: {
+              season: seasonsStore.currentSeason?.uid,
+            },
+          })();
 
-        return result?.data?.pressReleases ?? [];
-      });
+          return result?.data?.pressReleases ?? [];
+        }),
+        useAsyncData("galleryImages", async () => {
+          const result = await useQuery<IGalleryImagesQuery, IGalleryImagesQueryVariables>({
+            query: GalleryImages,
+          })();
 
-      const { data: galleryImagesResp } = await useAsyncData("galleryImages", async () => {
-        const result = await useQuery<IGalleryImagesQuery, IGalleryImagesQueryVariables>({
-          query: GalleryImages,
-        })();
-
-        return result?.data?.galleryImages ?? [];
-      });
+          return result?.data?.galleryImages ?? [];
+        }),
+      ]);
 
       const releases = pressReleasesResp.value ?? [];
       const galleryImages = galleryImagesResp.value ?? [];

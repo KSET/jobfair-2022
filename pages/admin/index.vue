@@ -308,11 +308,21 @@
             </ul>
           </li>
           <li>
-            <h3>Live glasnje</h3>
+            <h3>Debata</h3>
             <ul>
               <li>
                 <nuxt-link :to="{ name: 'admin-season-season-live-vote-results', params: { season: season.uid } }">
-                  Rezultati
+                  Rezultati (moderator)
+                </nuxt-link>
+              </li>
+              <li>
+                <nuxt-link :to="{ name: 'live-vote-season', params: { season: season.uid } }" target="_blank">
+                  Glasanje (javna stranica)
+                </nuxt-link>
+              </li>
+              <li>
+                <nuxt-link :to="{ name: 'live-vote-season-view-live-vote-results', params: { season: season.uid } }" target="_blank">
+                  Prikaz rezultata (projektor)
                 </nuxt-link>
               </li>
             </ul>

@@ -52,17 +52,21 @@ export const loadObject = async (minioKey: string): Promise<Buffer | null> => {
 };
 
 
-export const objectExists = async (minioKey: string): Promise<boolean> => {
+export const objectSize = async (minioKey: string): Promise<number | null> => {
   try {
-    await minio.statObject(BUCKET_NAME, minioKey);
-    return true;
+    const { size } = await minio.statObject(BUCKET_NAME, minioKey);
+    return size;
   } catch (e) {
     if (isMissingObjectError(e)) {
-      return false;
+      return null;
     }
     throw e;
   }
 };
+
+export const objectExists = async (minioKey: string): Promise<boolean> =>
+  null !== await objectSize(minioKey)
+;
 
 
 export const lazyStream = (open: () => Promise<Readable>): Readable => {

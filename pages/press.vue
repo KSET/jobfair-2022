@@ -114,8 +114,27 @@
 
     <div id="gallery-container" :class="$style.container">
       <div>
-        <h2 :class="$style.subHeader">
-          <translated-text trans-key="press.press-gallery.header" />
+        <h2
+          :class="[
+            $style.subHeader,
+            $style.pressKitDownloadHeader,
+            $style.galleryDownloadHeader,
+          ]"
+        >
+          <span class="flex-1">
+            <translated-text trans-key="press.press-gallery.header" />
+          </span>
+          <a
+            v-if="galleryDownloadUrl"
+            :class="$style.pressKitDownload"
+            :href="galleryDownloadUrl"
+            download
+          >
+            <icon-download
+              :class="$style.pressKitDownloadIcon"
+            />
+            <translated-text trans-key="press.press-gallery.download" />
+          </a>
         </h2>
         <p style="line-height: 2rem;">
           <translated-text trans-key="press.press-gallery.text" />
@@ -167,6 +186,9 @@
   import {
     useSeasonsStore,
   } from "~/store/seasons";
+  import {
+    useRuntimeConfig,
+  } from "#imports";
 
   export default defineComponent({
     name: "PagePress",
@@ -181,6 +203,7 @@
     async setup() {
       useTitle("press.header");
 
+      const config = useRuntimeConfig();
       const galleryStore = useGalleryStore();
       const seasonsStore = useSeasonsStore();
 
@@ -228,6 +251,10 @@
       return {
         contactEmail: ref(""),
         galleryImages: computed(() => galleryStore.items),
+        galleryDownloadUrl:
+          0 < galleryImages.length
+            ? `${ config.public.API_BASE }/gallery/export/photos.zip`
+            : null,
 
         mediaReleases:
           releases
@@ -337,6 +364,14 @@
         flex-direction: column;
         margin-top: 3rem;
         gap: .5rem;
+      }
+    }
+
+    .galleryDownloadHeader {
+      margin-top: 0;
+
+      @include media(md) {
+        margin-top: 0;
       }
     }
 

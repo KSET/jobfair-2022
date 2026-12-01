@@ -103,7 +103,7 @@ $errorColor: $fer-error;
   --maskbg: #{rgba($fer-black, 32)};
   --highlight-bg: $fer-dark-blue;
   --highlight-text-color: $fer-yellow;
-  color-scheme: light;
+  color-scheme: only light;
 }
 
 button[data-pd-ripple="true"] {

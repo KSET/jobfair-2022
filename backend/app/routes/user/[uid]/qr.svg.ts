@@ -19,9 +19,10 @@ router.getRaw("/", async (req, res) => {
     errorCorrectionLevel: "quartile",
     scale: 10,
     type: "svg",
-    margin: 0,
+    margin: 1,
     color: {
       dark: "#00003fff",
+      light: "#ffffff",
     },
   };
 

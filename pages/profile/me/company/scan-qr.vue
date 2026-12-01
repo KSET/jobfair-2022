@@ -148,6 +148,7 @@
               highlightCodeOutline: true,
             },
           );
+          qrScanner.setInversionMode("both");
 
           await qrScanner.start().catch((err) => {
             console.error(err);

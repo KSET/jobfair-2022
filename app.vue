@@ -144,6 +144,7 @@
         title: "Job Fair",
         meta: [
           { charset: "utf-8" },
+          { name: "color-scheme", content: "only light" },
           ...generateMetadata({
             title: "Job Fair",
             type: "website",

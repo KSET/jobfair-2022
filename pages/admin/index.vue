@@ -218,27 +218,6 @@
               Export
             </nuxt-link>
           </li>
-          <li>
-            <nuxt-link
-              :to="{ name: 'admin-season-season-applications-summer-internships-api', params: { season: season.uid } }"
-            >
-              Ljetne prakse API
-            </nuxt-link>
-          </li>
-          <li>
-            <nuxt-link
-              :to="{ name: 'admin-season-season-account-managers', params: { season: season.uid } }"
-            >
-              <translated-text trans-key="admin.account-managers.link" />
-            </nuxt-link>
-          </li>
-          <li>
-            <nuxt-link
-              :to="{ name: 'admin-season-season-floor-plan', params: { season: season.uid } }"
-            >
-              <translated-text trans-key="admin.floor-plan.link" />
-            </nuxt-link>
-          </li>
         </ul>
 
         <h2>Event</h2>
@@ -290,6 +269,27 @@
               :to="{ name: 'admin-season-season-applications-feedback', params: { season: season.uid } }"
             >
               Feedback
+            </nuxt-link>
+          </li>
+          <li>
+            <nuxt-link
+              :to="{ name: 'admin-season-season-applications-summer-internships-api', params: { season: season.uid } }"
+            >
+              Ljetne prakse API
+            </nuxt-link>
+          </li>
+          <li>
+            <nuxt-link
+              :to="{ name: 'admin-season-season-account-managers', params: { season: season.uid } }"
+            >
+              <translated-text trans-key="admin.account-managers.link" />
+            </nuxt-link>
+          </li>
+          <li>
+            <nuxt-link
+              :to="{ name: 'admin-season-season-floor-plan', params: { season: season.uid } }"
+            >
+              <translated-text trans-key="admin.floor-plan.link" />
             </nuxt-link>
           </li>
           <li>
